@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFF8F1">
 <title>멍냥BTI — 우리 아이 성격 &amp; 장난감 취향 테스트</title>
 <meta name="google-site-verification" content="kpd8WfPOYwLd8oGu49Ptwpcic5ZfNPHs__53DEvT6MM" />
@@ -96,23 +96,31 @@ html[data-species="dog"]{
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background-color:#FFF8F1;color-scheme:only light}
 body{
   margin:0;
   min-height:100vh;
   color:var(--ink);
+  background-color:#FFF8F1;
+  color-scheme:only light;
   font-family:var(--font-sans);
   font-size:15px;
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
+}
+/* 파스텔 오라 배경 — iOS 에서도 항상 밝은 크림이 보이도록 fixed 배경 레이어로 분리(body 는 cream 단색 보장) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
   background:
     radial-gradient(900px 520px at 90% -6%, var(--blob1), transparent 62%),
     radial-gradient(820px 560px at -14% 20%, var(--blob2), transparent 60%),
-    radial-gradient(760px 560px at 50% 114%, var(--blob3), transparent 62%),
-    var(--bg);
-  background-attachment:fixed;
+    radial-gradient(760px 560px at 50% 114%, var(--blob3), transparent 62%);
 }
 body.modal-open{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -121,7 +129,7 @@ img{max-width:100%}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 :focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 
-.app{width:100%;max-width:1120px;margin:0 auto;padding:calc(12px + var(--safe-t)) 18px calc(44px + var(--safe-b))}
+.app{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:calc(12px + var(--safe-t)) 18px calc(44px + var(--safe-b))}
 
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 12px}
@@ -241,8 +249,10 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .saved-list{display:grid;gap:10px}
 .saved-chip{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px;border-radius:22px;background:#fff;border:1.5px solid var(--line);text-align:left;box-shadow:0 6px 16px rgba(186,150,120,.08);transition:transform .12s}
 .saved-chip:active{transform:scale(.985)}
-.saved-ico{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:#FFE9E0}
+.saved-ico{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:#FFE9E0;overflow:hidden}
 .saved-ico.dog{background:#FFF2CC}
+.saved-ico svg{width:40px;height:38px;display:block}
+.saved-ico img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .saved-main{flex:1;min-width:0;display:block}
 .saved-name{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:17px;color:var(--ink);line-height:1.25}
 .saved-name b{font-family:var(--font-mono);font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:8px;background:#FFE9E0;color:#B8451F;letter-spacing:.02em}
@@ -269,6 +279,8 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .feed-card::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.32);top:-44px;right:-36px;pointer-events:none}
 .feed-art{position:relative;width:min(100%,92px);display:block;pointer-events:none}
 .feed-art svg{width:100%;height:auto;display:block}
+.feed-photo{aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:2.5px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(120,80,60,.16);background:#fff}
+.feed-photo-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
 .feed-name{position:relative;font-family:var(--font-display);font-size:15px;line-height:1.25;color:var(--ink);margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feed-meta{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%;margin-top:2px}
 .feed-code{font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.03em;padding:2px 6px;border-radius:8px;background:rgba(255,255,255,.78);color:var(--ink);line-height:1.2}
@@ -282,6 +294,10 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .fd-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 0 0}
 .fd-art{width:130px;max-width:46%}
 .fd-art svg{width:100%;height:auto;display:block}
+.fd-art-photo{width:150px;max-width:52%}
+.fd-photo-img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:5px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(120,80,60,.2);display:block;background:#fff;pointer-events:none}
+.fd-report{justify-self:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FFF0EE;border:1.5px solid #FFD3CC;color:#A83422;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.fd-report:active{transform:scale(.96)}
 .fd-name{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.25;color:var(--ink);margin-top:6px;word-break:keep-all;padding:0 36px}
 .fd-sub{font-size:13px;font-weight:700;color:var(--muted);margin-top:3px;word-break:keep-all}
 .fd-code{display:inline-flex;gap:4px;margin-top:7px}
@@ -378,6 +394,9 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .photo-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid rgba(255,255,255,.95);font-family:var(--font-sans);font-weight:800;font-size:13px;color:var(--ink-2);box-shadow:0 4px 10px rgba(120,80,60,.1);transition:transform .12s,background .15s}
 .photo-pill:active{transform:scale(.96)}
 .photo-pill.ghost{background:rgba(255,255,255,.5);color:var(--muted);box-shadow:none;padding:0 13px}
+.photo-pill.share{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.photo-pill.share:disabled{opacity:.45}
+.tc-photo .feed-opt{margin:0;justify-content:center}
 
 .res-right{display:grid;gap:14px;min-width:0}
 .res-card{padding:18px 16px}
@@ -707,6 +726,8 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
                 <button class="photo-pill ghost" id="photoResetBtn" type="button" hidden>캐릭터로</button>
               </div>
               <input id="photoInput" type="file" accept="image/*" hidden>
+              <label class="feed-opt photo-share-opt" id="photoShareWrap" for="photoShareOpt" hidden><input class="feed-opt-input" id="photoShareOpt" type="checkbox"><span class="feed-opt-box" aria-hidden="true"></span><span class="feed-opt-text">친구들 결과 피드에도 이 사진 공개하기</span></label>
+              <button class="photo-pill share" id="photoShareBtn" type="button" hidden disabled>피드에 사진 올리기</button>
             </div>
             <p class="tc-tag" id="tcTag"></p>
           </div>
@@ -1952,6 +1973,7 @@ const SS_QPREV = 'nyangbti_qprev_'; // 회차마다 뽑힌 문항 ID (sessionSto
 
 function readJSON(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
 function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function tryWriteJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 /* ============================================================================
    한국어 조사 — 받침에 맞춰 이/가 · 을/를 · 은/는 · 와/과 를 고른다
@@ -2112,16 +2134,21 @@ function parseFeedRow(row){
   const sp = SPECIES[species];
   if(!sp || !sp.types[code]) return null;
   if(getBreed(species, breedId).id !== breedId) return null;
-  let name = '';
+  let name = '', visitor = '', photo = '';
   for(let i = 1; i < parts.length; i++){
-    if(parts[i].slice(0, 2) === 'n='){
-      try{ name = decodeURIComponent(parts[i].slice(2)); }catch(e){ name = ''; }
-      break;
+    const p = parts[i];
+    if(p.slice(0, 2) === 'n='){
+      try{ name = decodeURIComponent(p.slice(2)); }catch(e){ name = ''; }
+    } else if(p.slice(0, 2) === 'v='){
+      visitor = p.slice(2);
+    } else if(p.slice(0, 2) === 'p='){
+      const fn = p.slice(2);
+      if(PHOTO_NAME_RE.test(fn)) photo = fn;
     }
   }
   name = sanitizeFeedName(name);
   if(!name) return null;   // n= 없거나 금칙어가 걸린 이름은 노출하지 않는다
-  return { id: row.id, species: species, code: code, breed: breedId, name: name, createdAt: row.created_at || '' };
+  return { id: row.id, species: species, code: code, breed: breedId, name: name, createdAt: row.created_at || '', visitor: visitor, photo: photo };
 }
 function feedRelativeTime(iso){
   const t = Date.parse(iso);
@@ -2140,10 +2167,65 @@ function feedRelativeTime(iso){
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
   }catch(e){ return ''; }
 }
-const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all' };
+const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all', photoMap: {}, reported: {}, failedPhotos: {}, modalIdx: -1 };
 const FEED_SB_PATH = '?select=id,created_at,target&event_type=eq.test_complete&order=id.desc&limit=30';
+const FEED_SHARE_SB_PATH = '?select=id,target&event_type=eq.photo_share&order=id.desc&limit=200';
+const FEED_REPORT_SB_PATH = '?select=id,target&event_type=eq.photo_report&order=id.desc&limit=300';
 const FEED_EMPTY_TEXT = '아직 올라온 친구가 없어요. 첫 번째 주인공이 되어 보세요! 🐾';
 const HOME_TAB = { current: 'home' };
+const SB_PHOTO_PUBLIC = SB_URL + '/storage/v1/object/public/meongnyang-photos/';
+const SB_PHOTO_UPLOAD = SB_URL + '/storage/v1/object/meongnyang-photos/';
+const PHOTO_NAME_RE = /^[a-z0-9]{8,24}\.(jpg|webp|png)$/;
+function sbPhotoUrl(fn){ return SB_PHOTO_PUBLIC + encodeURIComponent(String(fn || '')); }
+function feedPhotoVisible(f){
+  return !!(f && f.photo && !FEED_STATE.reported[f.photo] && !FEED_STATE.failedPhotos[f.photo]);
+}
+function parsePhotoShareRow(row){
+  if(!row) return null;
+  const parts = String(row.target || '').split('|');
+  const head = parts[0] || '';
+  if(!/^(cat|dog):[a-z0-9]+:[EIWCHSBR]{4}$/.test(head)) return null;
+  let v = '', fn = '';
+  for(let i = 1; i < parts.length; i++){
+    if(parts[i].slice(0, 2) === 'v=') v = parts[i].slice(2);
+    else if(parts[i].slice(0, 2) === 'p='){ const x = parts[i].slice(2); if(PHOTO_NAME_RE.test(x)) fn = x; }
+  }
+  if(!v || !fn) return null;
+  return { head: head, visitor: v, photo: fn };
+}
+function parsePhotoReportRow(row){
+  if(!row) return null;
+  const fn = String(row.target || '').split('|')[0];
+  return PHOTO_NAME_RE.test(fn) ? fn : null;
+}
+function feedArtHTML(f){
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  if(feedPhotoVisible(f)){
+    return '<span class="feed-art feed-photo"><img class="feed-photo-img" src="' + escAttr(sbPhotoUrl(f.photo)) + '" alt="' + escAttr(f.name + ' 사진') + '" loading="lazy" decoding="async" draggable="false"></span>';
+  }
+  return '<span class="feed-art">' + animalSVG(sp.id, t, b, 'feed-svg', true) + '</span>';
+}
+function feedArtFallback(card, photoName){
+  if(!card) return;
+  const f = FEED_STATE.items[Number(card.dataset.fidx)];
+  if(!f) return;
+  if(photoName) FEED_STATE.failedPhotos[photoName] = true;
+  else if(f.photo) FEED_STATE.failedPhotos[f.photo] = true;
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  const art = card.querySelector('.feed-art');
+  if(art){ art.className = 'feed-art'; art.innerHTML = animalSVG(sp.id, t, b, 'feed-svg', true); }
+  card.removeAttribute('data-photo');
+}
+/* 사진 로드 실패 시 자동으로 품종 SVG 캐리커처로 폴백 */
+function bindFeedPhotos(grid){
+  $$('.feed-card[data-photo]', grid).forEach(function(card){
+    const im = card.querySelector('img.feed-photo-img');
+    if(!im) return;
+    const ph = card.dataset.photo || '';
+    if(im.complete && im.naturalWidth === 0){ feedArtFallback(card, ph); return; }
+    im.addEventListener('error', function(){ feedArtFallback(card, ph); }, { once: true });
+  });
+}
 
 function feedFilteredItems(){
   const f = FEED_STATE.filter;
@@ -2207,14 +2289,16 @@ function renderFeed(){
   grid.innerHTML = filtered.slice(0, FEED_LIMIT).map(function(f){
     const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
     const idx = FEED_STATE.items.indexOf(f);
-    return '<button class="feed-card" type="button" data-fidx="' + idx + '" aria-label="' + escAttr(f.name + ' ' + b.name + ' ' + f.code + ' ' + t.nick + ' 결과 자세히 보기') + '" style="--f-bg:' + b.bg + ';--f-bg2:' + b.bg2 + '">'
-      + '<span class="feed-art">' + animalSVG(sp.id, t, b, 'feed-svg', true) + '</span>'
+    const showPhoto = feedPhotoVisible(f);
+    return '<button class="feed-card" type="button" data-fidx="' + idx + '"' + (showPhoto ? ' data-photo="' + escAttr(f.photo) + '"' : '') + ' aria-label="' + escAttr(f.name + ' ' + b.name + ' ' + f.code + ' ' + t.nick + ' 결과 자세히 보기') + '" style="--f-bg:' + b.bg + ';--f-bg2:' + b.bg2 + '">'
+      + feedArtHTML(f)
       + '<span class="feed-name">' + esc(f.name) + '</span>'
       + '<span class="feed-meta"><b class="feed-code">' + esc(f.code) + '</b><span class="feed-breed">' + esc(b.name) + '</span></span>'
       + '<span class="feed-nick">' + esc(t.nick) + '</span>'
       + '<span class="feed-time">' + esc(feedRelativeTime(f.createdAt)) + '</span>'
       + '</button>';
   }).join('');
+  bindFeedPhotos(grid);
 }
 function setFeedFilter(f){
   const v = (f === 'cat' || f === 'dog') ? f : 'all';
@@ -2236,16 +2320,50 @@ function loadFeed(force){
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(rows){
         if(seq !== FEED_STATE.seq) return;
-        const list = [];
-        (Array.isArray(rows) ? rows : []).forEach(function(row){
-          const f = parseFeedRow(row);
-          if(f) list.push(f);
+        const extras = [FEED_SHARE_SB_PATH, FEED_REPORT_SB_PATH].map(function(q){
+          return fetch(SB_EVENTS + q, { headers: sbHeaders() })
+            .then(function(r){ return r.ok ? r.json() : []; })
+            .catch(function(){ return []; });
         });
-        FEED_STATE.items = list;
-        FEED_STATE.error = false;
-        FEED_STATE.loading = false;
-        FEED_STATE.loaded = true;
-        renderFeed();
+        return Promise.all(extras).then(function(res){
+          if(seq !== FEED_STATE.seq) return;
+          const shares = Array.isArray(res[0]) ? res[0] : [];
+          const reports = Array.isArray(res[1]) ? res[1] : [];
+          const photoMap = {};
+          shares.forEach(function(row){
+            const s = parsePhotoShareRow(row);
+            if(!s) return;
+            const k = s.visitor + '|' + s.head;
+            if(!photoMap[k]) photoMap[k] = s.photo;   // 최신 id 우선 (id desc)
+          });
+          const reported = {};
+          reports.forEach(function(row){
+            const fn = parsePhotoReportRow(row);
+            if(fn) reported[fn] = true;
+          });
+          // 같은 화면에서 방금 신고한 사진도 계속 가림
+          Object.keys(FEED_STATE.reported).forEach(function(k){ reported[k] = true; });
+          FEED_STATE.photoMap = photoMap;
+          FEED_STATE.reported = reported;
+          const list = [];
+          (Array.isArray(rows) ? rows : []).forEach(function(row){
+            const f = parseFeedRow(row);
+            if(!f) return;
+            if(!f.photo){
+              const head = f.species + ':' + f.breed + ':' + f.code;
+              const fn = photoMap[(f.visitor || '') + '|' + head];
+              if(fn && !reported[fn] && !FEED_STATE.failedPhotos[fn]) f.photo = fn;
+            } else if(reported[f.photo] || FEED_STATE.failedPhotos[f.photo]){
+              f.photo = '';
+            }
+            list.push(f);
+          });
+          FEED_STATE.items = list;
+          FEED_STATE.error = false;
+          FEED_STATE.loading = false;
+          FEED_STATE.loaded = true;
+          renderFeed();
+        });
       })
       .catch(function(){
         if(seq !== FEED_STATE.seq) return;
@@ -2275,24 +2393,51 @@ function setHomeTab(tab, opts){
   if(pf) pf.hidden = !isFriends;
   if(isFriends) loadFeed(!!opts.refresh);
 }
-function openFriendModal(idx){
+function friendArtHTML(f){
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  if(feedPhotoVisible(f)){
+    return '<div class="fd-art fd-art-photo"><img class="fd-photo-img" src="' + escAttr(sbPhotoUrl(f.photo)) + '" alt="' + escAttr(f.name + ' 사진') + '" loading="eager" decoding="async" draggable="false"></div>';
+  }
+  return '<div class="fd-art">' + animalSVG(sp.id, t, b, '', true) + '</div>';
+}
+function bindFriendPhoto(){
+  const body = $('#friendBody');
+  if(!body) return;
+  const im = body.querySelector('img.fd-photo-img');
+  if(!im) return;
+  const fallback = function(){
+    const f = FEED_STATE.items[FEED_STATE.modalIdx];
+    if(!f) return;
+    if(f.photo) FEED_STATE.failedPhotos[f.photo] = true;
+    const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+    const art = body.querySelector('.fd-art');
+    if(art){ art.className = 'fd-art'; art.innerHTML = animalSVG(sp.id, t, b, '', true); }
+    const rb = body.querySelector('.fd-report'); if(rb) rb.hidden = true;
+  };
+  if(im.complete && im.naturalWidth === 0){ fallback(); return; }
+  im.addEventListener('error', fallback, { once: true });
+}
+function renderFriendModal(idx){
   const f = FEED_STATE.items[idx];
   const body = $('#friendBody');
   if(!f || !body) return;
+  FEED_STATE.modalIdx = idx;
   const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
   const best = sp.types[t.best], worst = sp.types[t.worst];
   const when = feedRelativeTime(f.createdAt);
   if(!best || !worst) return;
+  const showPhoto = feedPhotoVisible(f);
   body.innerHTML =
     '<button class="icon-btn tip-modal-close" type="button" data-close="friend" aria-label="닫기">×</button>'
     + '<div class="fd-top">'
-    + '<div class="fd-art">' + animalSVG(sp.id, t, b, '', true) + '</div>'
+    + friendArtHTML(f)
     + '<h2 class="fd-name" id="friendModalTitle">' + esc(f.name) + '</h2>'
     + '<p class="fd-sub">' + esc(b.name + ' · ' + sp.brand + (when ? ' · ' + when : '')) + '</p>'
     + '<div class="fd-code" aria-label="MBTI 유형 ' + escAttr(f.code) + '">' + f.code.split('').map(function(L){ return '<span class="fd-tile lt-' + L + '">' + L + '</span>'; }).join('') + '</div>'
     + '<p class="fd-nick">' + esc(t.nick) + '</p>'
     + '<p class="fd-tag">' + esc(t.tag) + '</p>'
     + '</div>'
+    + (showPhoto ? '<button class="fd-report" type="button" data-report-photo="' + escAttr(f.photo) + '">🚨 사진 신고</button>' : '')
     + '<div class="fd-card"><h3>자주 하는 행동</h3><ul class="fd-list">' + t.traits.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
     + '<div class="fd-card"><h3>궁합 ' + esc(sp.child) + '</h3><div class="fd-match">'
     + '<div class="fd-match-item"><span class="fd-match-badge">찰떡 궁합</span><span class="fd-match-code">' + esc(t.best) + '</span><span class="fd-match-nick">' + esc(best.nick) + '</span></div>'
@@ -2300,8 +2445,14 @@ function openFriendModal(idx){
     + '</div></div>'
     + '<div class="fd-card"><h3>찰떡 ' + esc(sp.kinds.join('·')) + ' TOP 3</h3><ul class="fd-list">' + t.top.map(function(it){ return '<li>' + esc(it.kind + ' · ' + it.name) + '</li>'; }).join('') + '</ul></div>'
     + '<button class="btn btn-primary btn-lg" type="button" data-friend-test="' + sp.id + '">나도 해보기 🐾</button>';
-  openModal('friend');
+  bindFriendPhoto();
   body.scrollTop = 0;
+}
+function openFriendModal(idx){
+  const f = FEED_STATE.items[idx];
+  if(!f) return;
+  renderFriendModal(idx);
+  openModal('friend');
 }
 
 /* ============================================================================
@@ -2319,8 +2470,10 @@ function loadPhotoImage(src){
     }catch(e){ resolve(null); }
   });
 }
-function applyPhoto(dataUrl){
+function applyPhoto(dataUrl, thumbUrl){
   S.photo = dataUrl;
+  S.photoThumb = (typeof thumbUrl === 'string' && thumbUrl.indexOf('data:image/') === 0) ? thumbUrl : null;
+  S.photoShared = '';
   const im = $('#tcPhotoImg');
   if(im){ im.src = dataUrl; im.alt = (S.result ? S.result.name + ' 사진' : '우리 아이 사진'); }
   const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = false;
@@ -2328,15 +2481,25 @@ function applyPhoto(dataUrl){
   const pl = $('#photoPickLabel'); if(pl) pl.textContent = '사진 바꾸기';
   const pb = $('#photoPickBtn'); if(pb) pb.setAttribute('aria-label', '내 아이 사진 바꾸기');
   const rb = $('#photoResetBtn'); if(rb) rb.hidden = false;
+  // 피드 공개는 사진을 넣은 뒤에만 보이는 명시 동의(기본 OFF)
+  const sw = $('#photoShareWrap'); if(sw) sw.hidden = false;
+  const sc = $('#photoShareOpt'); if(sc){ sc.checked = false; sc.disabled = false; }
+  const sb = $('#photoShareBtn'); if(sb){ sb.hidden = false; sb.disabled = true; sb.textContent = '피드에 사진 올리기'; }
 }
 function clearPhoto(){
   S.photo = null;
+  S.photoThumb = null;
+  S.photoShared = '';
   const im = $('#tcPhotoImg'); if(im){ im.removeAttribute('src'); im.alt = ''; }
   const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = true;
   const cat = $('#tcCat'); if(cat) cat.hidden = false;
   const pl = $('#photoPickLabel'); if(pl) pl.textContent = '내 아이 사진 넣기';
   const pb = $('#photoPickBtn'); if(pb) pb.setAttribute('aria-label', '내 아이 사진 넣기');
   const rb = $('#photoResetBtn'); if(rb) rb.hidden = true;
+  const sw = $('#photoShareWrap'); if(sw) sw.hidden = true;
+  const sc = $('#photoShareOpt'); if(sc){ sc.checked = false; sc.disabled = false; }
+  const sb = $('#photoShareBtn'); if(sb){ sb.hidden = true; sb.disabled = true; sb.textContent = '피드에 사진 올리기'; }
+  photoShareBusy = false;
 }
 function handlePhotoFile(file){
   if(!file) return;
@@ -2365,7 +2528,14 @@ function handlePhotoFile(file){
           let url = '';
           try{ url = cv.toDataURL('image/jpeg', 0.9); }catch(err){ url = ''; }
           if(!url){ toast('이미지 파일을 선택해 주세요'); return; }
-          applyPhoto(url);
+          let thumb = '';
+          try{
+            const tcv = document.createElement('canvas');
+            tcv.width = 120; tcv.height = 120;
+            const tg = tcv.getContext('2d');
+            if(tg){ tg.fillStyle = '#ffffff'; tg.fillRect(0, 0, 120, 120); tg.drawImage(cv, 0, 0, 120, 120); thumb = tcv.toDataURL('image/jpeg', 0.72); }
+          }catch(err2){ thumb = ''; }
+          applyPhoto(url, thumb);
           toast('사진을 넣었어요! 스토리 카드에도 함께 나와요 🐾');
         }catch(err){ toast('이미지 파일을 선택해 주세요'); }
       };
@@ -2374,6 +2544,80 @@ function handlePhotoFile(file){
     };
     reader.readAsDataURL(file);
   }catch(e){ toast('이미지 파일을 선택해 주세요'); }
+}
+
+/* ============================================================================
+   친구들 결과 피드에 사진 공개 (선택 동의 · 기본 OFF)
+   · 체크 + [피드에 사진 올리기] 를 눌렀을 때만 240×240 JPEG 로 압축해
+     공개 버킷 meongnyang-photos 에 올리고 photo_share 이벤트(|p=<파일명>)를 남긴다
+   · 신고(photo_report)된 사진은 피드에서 캐릭터로 가리고, 로드 실패도 자동 폴백
+   ============================================================================ */
+const PHOTO_SHARE_SIZE = 240;
+let photoShareBusy = false;
+function randomPhotoName(){
+  let out = '';
+  try{
+    if(typeof crypto !== 'undefined' && crypto && crypto.getRandomValues && typeof Uint8Array !== 'undefined'){
+      const buf = new Uint8Array(12);
+      crypto.getRandomValues(buf);
+      for(let i = 0; i < 12; i++) out += VISITOR_ALPHABET.charAt(buf[i] % VISITOR_ALPHABET.length);
+    }
+  }catch(e){ out = ''; }
+  while(out.length < 12) out += VISITOR_ALPHABET.charAt(Math.floor(Math.random() * VISITOR_ALPHABET.length));
+  return out + '.jpg';
+}
+function makeSharePhotoBlob(src){
+  return loadPhotoImage(src).then(function(img){
+    if(!img) return null;
+    try{
+      const cv = document.createElement('canvas');
+      cv.width = PHOTO_SHARE_SIZE; cv.height = PHOTO_SHARE_SIZE;
+      const g = cv.getContext('2d');
+      if(!g) return null;
+      const nw = img.naturalWidth || img.width || 1, nh = img.naturalHeight || img.height || 1;
+      const side = Math.min(nw, nh);
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, PHOTO_SHARE_SIZE, PHOTO_SHARE_SIZE);
+      g.drawImage(img, (nw - side) / 2, (nh - side) / 2, side, side, 0, 0, PHOTO_SHARE_SIZE, PHOTO_SHARE_SIZE);
+      return new Promise(function(resolve){
+        try{ cv.toBlob(function(blob){ resolve(blob || null); }, 'image/jpeg', 0.85); }
+        catch(e){ resolve(null); }
+      });
+    }catch(e){ return null; }
+  });
+}
+function sharePhotoToFeed(){
+  if(photoShareBusy) return;
+  const opt = $('#photoShareOpt');
+  const btn = $('#photoShareBtn');
+  if(!opt || !opt.checked){ toast('공개에 동의하면 사진을 올릴 수 있어요'); return; }
+  if(!S.photo || !S.result) return;
+  if(S.photoShared){ toast('이미 피드에 올렸어요'); return; }
+  photoShareBusy = true;
+  if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+  makeSharePhotoBlob(S.photo).then(function(blob){
+    if(!blob) throw new Error('blob');
+    if(blob.size > 102400) throw new Error('too big');
+    const fn = randomPhotoName();
+    return fetch(SB_PHOTO_UPLOAD + fn, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'image/jpeg', 'x-upsert': 'false', 'Cache-Control': '31536000' }),
+      body: blob
+    }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return fn; });
+  }).then(function(fn){
+    const r = S.result;
+    trackEvent('photo_share', r.species + ':' + r.breed + ':' + r.code, '|p=' + fn);
+    S.photoShared = fn;
+    FEED_STATE.loaded = false;
+    photoShareBusy = false;
+    if(btn){ btn.disabled = true; btn.textContent = '피드에 올렸어요 ✓'; }
+    if(opt) opt.disabled = true;
+    toast('친구들 결과 피드에 사진을 올렸어요 🐾');
+  }).catch(function(){
+    photoShareBusy = false;
+    if(btn){ btn.disabled = false; btn.textContent = '피드에 사진 올리기'; }
+    toast('사진을 올리지 못했어요. 잠시 후 다시 시도해 주세요');
+  });
 }
 
 const S = {
@@ -2394,7 +2638,9 @@ const S = {
   storyUrl: '',
   bgmOn: true,        // BGM 사용자 의도(켜짐/꺼짐) — 기본 켜짐(로드 즉시 재생 시도), 저장하지 않음
   bgmLoaded: false,   // 로드 시 data URI를 audio.src에 한 번만 넣는다(싱글 인스턴스)
-  photo: null         // 결과 화면·스토리 카드에 넣은 내 아이 사진 dataURL (기기 안에서만, 저장·전송 안 함)
+  photo: null,        // 결과 화면·스토리 카드에 넣은 내 아이 사진 dataURL (기기 안에서만, 서버 전송·저장 안 함)
+  photoThumb: null,   // 우리 집 기록 칩 썸네일용 120×120 JPEG (기기 localStorage 에만, 용량 부족하면 사진만 빼고 저장)
+  photoShared: ''     // 피드에 공개 동의 후 업로드한 사진 파일명(비어 있으면 미공개)
 };
 
 function getBreed(spId, id){
@@ -2708,8 +2954,12 @@ function renderSaved(){
   if(emptyEl) emptyEl.hidden = true;
   $('#savedList').innerHTML = list.map(function(e){
     const sp = SPECIES[e.species], t = sp.types[e.code], b = getBreed(e.species, e.breed);
+    const thumb = (typeof e.photoThumb === 'string' && e.photoThumb.indexOf('data:image/') === 0) ? e.photoThumb : '';
+    const icoInner = thumb
+      ? '<img src="' + escAttr(thumb) + '" alt="" draggable="false">'
+      : animalSVG(e.species, t, b, 'saved-art', true);
     return '<button class="saved-chip is-' + e.species + '" type="button" data-key="' + esc(e.species + ':' + e.name + ':' + e.ts) + '">'
-      + '<span class="saved-ico ' + e.species + '" aria-hidden="true">' + (e.species === 'cat' ? '🐱' : '🐶') + '</span>'
+      + '<span class="saved-ico ' + e.species + '" aria-hidden="true" style="background:linear-gradient(160deg,' + b.bg + ',' + b.bg2 + ')">' + icoInner + '</span>'
       + '<span class="saved-main"><span class="saved-name">' + esc(e.name) + ' <b>' + esc(e.code) + '</b></span>'
       + '<span class="saved-desc">' + esc((e.species === 'cat' ? '냥BTI' : '멍BTI') + ' · ' + b.name + ' · ' + t.nick) + '</span></span>'
       + '<span class="saved-go" aria-hidden="true">›</span></button>';
@@ -2874,12 +3124,22 @@ function saveToHistory(){
   if(!S.result) return;
   const r = S.result;
   const key = r.species + ':' + r.name;
-  S.history[key] = {
+  const entry = {
     species: r.species, breed: r.breed, breedName: getBreed(r.species, r.breed).name,
     name: r.name, code: r.code, answers: (r.answers || []).slice(),
     qids: (r.qids || []).slice(), flips: (r.flips || []).slice(), ts: r.ts
   };
-  writeJSON(LS_HIST, S.history);
+  // 결과에 내 아이 사진이 있으면 120×120 JPEG 썸네일도 기록에 함께 저장(기기 localStorage 전용)
+  const isThumb = function(v){ return typeof v === 'string' && v.indexOf('data:image/') === 0 && v.length <= 60000; };
+  const prev = S.history[key];
+  const thumbSrc = isThumb(S.photoThumb) ? S.photoThumb : ((prev && prev.ts === r.ts && isThumb(prev.photoThumb)) ? prev.photoThumb : '');
+  if(thumbSrc) entry.photoThumb = thumbSrc;
+  S.history[key] = entry;
+  if(!tryWriteJSON(LS_HIST, S.history) && entry.photoThumb){
+    // 용량 초과 등으로 저장에 실패하면 사진만 빼고 기록 저장
+    delete entry.photoThumb;
+    tryWriteJSON(LS_HIST, S.history);
+  }
   updateSaveBtn();
   renderSaved();
   toast('‘' + r.name + '’의 기록을 저장했어요');
@@ -3791,14 +4051,26 @@ function initEvents(){
   });
   $('#friendBody').addEventListener('click', function(e){
     const tb = e.target.closest('[data-friend-test]');
-    if(!tb) return;
-    const spId = tb.dataset.friendTest === 'dog' ? 'dog' : 'cat';
-    closeModal('friend');
-    S.species = spId;
-    document.documentElement.setAttribute('data-species', spId);
-    renderHome();
-    showScreen('home');
-    startQuiz();
+    if(tb){
+      const spId = tb.dataset.friendTest === 'dog' ? 'dog' : 'cat';
+      closeModal('friend');
+      S.species = spId;
+      document.documentElement.setAttribute('data-species', spId);
+      renderHome();
+      showScreen('home');
+      startQuiz();
+      return;
+    }
+    const rp = e.target.closest('[data-report-photo]');
+    if(rp){
+      const fn = rp.dataset.reportPhoto || '';
+      if(!PHOTO_NAME_RE.test(fn)) return;
+      trackEvent('photo_report', fn);   // target: <파일명>|v=...|d=...
+      FEED_STATE.reported[fn] = true;
+      renderFeed();
+      renderFriendModal(FEED_STATE.modalIdx);
+      toast('신고가 접수됐어요');
+    }
   });
 
   // 친구들 결과 피드 공개 토글(기본 ON · 끄면 기억)
@@ -3825,6 +4097,15 @@ function initEvents(){
     clearPhoto();
     toast('캐릭터로 돌아왔어요');
   });
+  // 피드 사진 공개: 체크해야만 버튼 활성화 · 누를 때만 업로드(기본 OFF)
+  const shareOpt = $('#photoShareOpt');
+  if(shareOpt){
+    shareOpt.addEventListener('change', function(){
+      const b = $('#photoShareBtn');
+      if(b) b.disabled = !shareOpt.checked || !!S.photoShared || photoShareBusy;
+    });
+  }
+  $('#photoShareBtn').addEventListener('click', function(){ sharePhotoToFeed(); });
 
   // 모달 닫기 (동적으로 생기는 팝오버 버튼도 포함하도록 위임)
   document.addEventListener('click', function(e){
