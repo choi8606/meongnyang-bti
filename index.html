@@ -2471,10 +2471,26 @@ function loadPhotoImage(src){
     }catch(e){ resolve(null); }
   });
 }
+function syncPhotoToHistory(thumb){
+  if(!S.result) return;
+  const r = S.result;
+  const key = r.species + ':' + r.name;
+  const entry = S.history[key];
+  if(!entry || entry.ts !== r.ts) return;
+  const valid = (typeof thumb === 'string' && thumb.indexOf('data:image/') === 0 && thumb.length <= 60000) ? thumb : '';
+  if(valid){ entry.photoThumb = valid; }
+  else { delete entry.photoThumb; }
+  if(!tryWriteJSON(LS_HIST, S.history) && entry.photoThumb){
+    delete entry.photoThumb;
+    tryWriteJSON(LS_HIST, S.history);
+  }
+  renderSaved();
+}
 function applyPhoto(dataUrl, thumbUrl){
   S.photo = dataUrl;
   S.photoThumb = (typeof thumbUrl === 'string' && thumbUrl.indexOf('data:image/') === 0) ? thumbUrl : null;
   S.photoShared = '';
+  syncPhotoToHistory(S.photoThumb);
   const im = $('#tcPhotoImg');
   if(im){ im.src = dataUrl; im.alt = (S.result ? S.result.name + ' 사진' : '우리 아이 사진'); }
   const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = false;
@@ -2491,6 +2507,7 @@ function clearPhoto(){
   S.photo = null;
   S.photoThumb = null;
   S.photoShared = '';
+  syncPhotoToHistory('');
   const im = $('#tcPhotoImg'); if(im){ im.removeAttribute('src'); im.alt = ''; }
   const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = true;
   const cat = $('#tcCat'); if(cat) cat.hidden = false;
