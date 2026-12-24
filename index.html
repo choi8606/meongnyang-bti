@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF8F1">
 <title>멍냥BTI — 우리 아이 성격 &amp; 장난감 취향 테스트</title>
@@ -427,7 +428,11 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
 .tip-sub{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px;word-break:keep-all}
 .tip-account{display:flex;align-items:center;gap:8px;margin-top:10px;padding:5px 6px 5px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
 .tip-bank{flex:1;min-width:0;text-align:left;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.35;word-break:keep-all}
-.tip-bank b{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em;user-select:text;-webkit-user-select:text}
+.tip-bank b{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em;user-select:text;-webkit-user-select:text;text-decoration:none;-webkit-text-decoration:none}
+/* iOS 사파리 전화번호 자동 링크(tel:) 방지 — 계좌번호는 깔끔한 코코아 글자로 */
+.tip-bank,.tip-bank b,.tip-bank a,.tip-account a,a[x-apple-data-detectors]{text-decoration:none !important;-webkit-text-decoration:none !important;color:inherit}
+.tip-bank b,a[x-apple-data-detectors]{color:var(--ink) !important}
+a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;font-size:inherit !important;line-height:inherit !important}
 .tip-copy{flex:none;min-height:44px;min-width:64px;padding:0 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--font-sans);font-weight:800;font-size:14px;transition:transform .12s, background .2s, color .2s}
 .tip-copy:active{transform:scale(.96)}
 .tip-copy.is-copied{background:#E8F6EC;color:#1D7443}
