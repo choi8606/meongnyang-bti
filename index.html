@@ -512,6 +512,8 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
 /* ---------- 첫 화면 카운터 · 의견(피드백) 버튼 · 공유 문구 폴백 ---------- */
 .home-count{margin:16px auto 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
 .home-foot,.res-foot{display:flex;justify-content:center;margin-top:12px}
+.home-mail{margin:-4px 0 0;text-align:center;font-size:12px;line-height:1.5;color:var(--muted);opacity:.78;letter-spacing:-.01em;word-break:keep-all}
+.home-mail a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .foot-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;letter-spacing:-.01em}
 .foot-link:active{transform:scale(.96)}
 #feedbackModal,#shareFallbackModal{align-items:center;padding:18px}
@@ -672,6 +674,7 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
     <div class="home-foot">
       <button class="foot-link" id="homeFeedbackBtn" type="button"><span aria-hidden="true">💬</span><span>의견·품종 요청</span></button>
     </div>
+    <p class="home-mail">문의·협찬 · <a href="mailto:choichip28@gmail.com">choichip28@gmail.com</a></p>
   </section>
 
   <!-- ================= QUIZ ================= -->
