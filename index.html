@@ -249,6 +249,65 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .saved-desc{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .saved-go{flex:none;color:var(--muted);font-size:22px;line-height:1}
 
+/* ---------- 홈 하단 2탭: 우리 집 기록 | 친구들 결과 ---------- */
+.home-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;margin:0 0 12px}
+.home-tab{height:44px;border-radius:999px;font-family:var(--font-display);font-size:15px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:0;padding:0 6px;transition:background .18s,color .18s}
+.home-tab[aria-selected="true"]{background:var(--btn-grad);color:var(--btn-ink)}
+.home-tab:active{transform:scale(.98)}
+.saved-empty,.feed-empty{margin:2px 0 0;padding:18px 14px;border-radius:22px;border:1.5px dashed var(--line-2);background:rgba(255,255,255,.6);font-size:13.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.55;word-break:keep-all}
+.feed-note{margin:0 4px 10px;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.feed-filters{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+.feed-chip{flex:0 0 auto;height:44px;padding:0 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-family:var(--font-display);font-size:14.5px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.feed-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.feed-chip:active{transform:scale(.96)}
+.feed-top-badge{display:block;max-width:100%;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,#FFF7E1,#FFEDC7);border:1.5px solid #F5DFA9;font-size:12px;font-weight:800;color:#7A4A0A;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feed-grid:empty{display:none}
+.feed-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-width:0;min-height:44px;padding:10px 8px 11px;border-radius:24px;background:linear-gradient(165deg,var(--f-bg,#FFE4D6),var(--f-bg2,#FFC9AE));border:1.5px solid rgba(255,255,255,.78);box-shadow:0 8px 18px rgba(186,150,120,.12);text-align:center;overflow:hidden;transition:transform .12s}
+.feed-card:active{transform:scale(.97)}
+.feed-card::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.32);top:-44px;right:-36px;pointer-events:none}
+.feed-art{position:relative;width:min(100%,92px);display:block;pointer-events:none}
+.feed-art svg{width:100%;height:auto;display:block}
+.feed-name{position:relative;font-family:var(--font-display);font-size:15px;line-height:1.25;color:var(--ink);margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-meta{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%;margin-top:2px}
+.feed-code{font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.03em;padding:2px 6px;border-radius:8px;background:rgba(255,255,255,.78);color:var(--ink);line-height:1.2}
+.feed-breed{font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-nick{position:relative;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.35;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feed-time{position:relative;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.2}
+#friendModal{align-items:center;padding:18px}
+.friend-sheet{max-width:400px;border-radius:28px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 22px 54px rgba(74,57,51,.26);opacity:0;transform:translateY(16px) scale(.97);transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s}
+#friendModal.open .friend-sheet{opacity:1;transform:none}
+.friend-body{position:relative;display:grid;gap:12px;flex:1;min-height:0;padding:24px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
+.fd-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 0 0}
+.fd-art{width:130px;max-width:46%}
+.fd-art svg{width:100%;height:auto;display:block}
+.fd-name{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.25;color:var(--ink);margin-top:6px;word-break:keep-all;padding:0 36px}
+.fd-sub{font-size:13px;font-weight:700;color:var(--muted);margin-top:3px;word-break:keep-all}
+.fd-code{display:inline-flex;gap:4px;margin-top:7px}
+.fd-tile{width:30px;height:30px;border-radius:10px;background:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:19px;line-height:1;box-shadow:0 3px 8px rgba(120,80,60,.1)}
+.fd-nick{font-family:var(--font-display);font-size:18px;color:var(--ink);margin-top:5px;word-break:keep-all}
+.fd-tag{font-size:13px;line-height:1.55;color:var(--ink-2);text-align:center;word-break:keep-all;margin-top:4px}
+.fd-card{padding:13px 14px;border-radius:20px;background:#fff;border:1.5px solid var(--line)}
+.fd-card h3{font-family:var(--font-display);font-weight:400;font-size:16px;color:var(--ink);margin-bottom:8px}
+.fd-list{list-style:none;display:grid;gap:6px}
+.fd-list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.fd-list li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.fd-match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fd-match-item{padding:9px 8px;border-radius:16px;text-align:center;background:#EDF9F1;border:1.5px solid #C8EBD5;min-width:0}
+.fd-match-item.worst{background:#FFF0EE;border-color:#FFD3CC}
+.fd-match-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff;color:#1D7443}
+.fd-match-item.worst .fd-match-badge{color:#A83422}
+.fd-match-code{display:block;font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--ink);margin-top:4px}
+.fd-match-nick{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.3;margin-top:2px;word-break:keep-all}
+.feed-opt{position:relative;display:flex;align-items:center;gap:7px;min-height:44px;margin:-8px 4px 10px;padding:0;cursor:pointer;width:fit-content;max-width:100%}
+.feed-opt-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.feed-opt-box{flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line-2);background:var(--bg);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.feed-opt-box::after{content:"✓";font-size:12px;font-weight:800;line-height:1;color:#fff;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.feed-opt-input:checked + .feed-opt-box{background:var(--accent);border-color:var(--accent)}
+.feed-opt-input:checked + .feed-opt-box::after{opacity:1;transform:none}
+.feed-opt-input:focus-visible + .feed-opt-box{outline:3px solid var(--accent-2);outline-offset:2px}
+.feed-opt-text{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35;word-break:keep-all}
+
 /* ---------- quiz ---------- */
 .quiz-wrap{max-width:660px;margin:0 auto;padding-top:4px}
 .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
@@ -309,6 +368,15 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .tc-cat svg{position:relative;width:min(86%,296px);height:auto;display:block}
 .tc-nick{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.25;text-align:center;color:var(--ink);margin-top:10px;word-break:keep-all}
 .tc-tag{text-align:center;color:var(--ink-2);font-size:15px;line-height:1.55;margin:10px auto 0;max-width:336px;word-break:keep-all}
+/* 결과: 내 아이 사진 넣기 — 100% 기기 안에서만 처리 */
+.tc-photo{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
+.tc-photo-frame{position:relative;display:flex;justify-content:center;width:100%;margin:2px auto 0}
+.tc-photo-frame::before{content:"";position:absolute;top:50%;left:50%;width:min(72%,280px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.52)}
+.tc-photo-img{position:relative;width:min(72%,250px);aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:6px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(120,80,60,.22);background:#fff;display:block}
+.tc-photo-actions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.photo-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid rgba(255,255,255,.95);font-family:var(--font-sans);font-weight:800;font-size:13px;color:var(--ink-2);box-shadow:0 4px 10px rgba(120,80,60,.1);transition:transform .12s,background .15s}
+.photo-pill:active{transform:scale(.96)}
+.photo-pill.ghost{background:rgba(255,255,255,.5);color:var(--muted);box-shadow:none;padding:0 13px}
 
 .res-right{display:grid;gap:14px;min-width:0}
 .res-card{padding:18px 16px}
@@ -453,6 +521,7 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
   .hero-sub{text-align:left;margin:10px 0 0;max-width:430px;font-size:15.5px;align-self:flex-start}
   .home-card{padding:26px 24px}
   .saved-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feed-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .result-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start;gap:22px}
   .result-left{position:sticky;top:20px}
   .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -525,6 +594,7 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
           <button id="nameClear" class="name-clear" type="button" aria-label="이름 지우기" hidden>×</button>
         </div>
         <p class="hint" id="nameHint">비워두면 ‘치즈’로 할게요</p>
+        <label class="feed-opt" for="feedOptIn"><input class="feed-opt-input" id="feedOptIn" type="checkbox" checked><span class="feed-opt-box" aria-hidden="true"></span><span class="feed-opt-text">친구들 결과 피드에 함께 올리기</span></label>
 
         <div class="breed-block">
           <div class="breed-head">
@@ -551,9 +621,27 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
 
     <p class="home-count" id="homeCounter" hidden aria-live="polite"></p>
 
-    <section class="saved" id="savedSection" hidden>
-      <div class="saved-head"><h2 class="saved-title">우리 집 기록</h2><span class="saved-note">이름·품종을 바꿔 여러 아이를 테스트해 보세요</span></div>
-      <div class="saved-list" id="savedList"></div>
+    <section class="saved" id="savedSection">
+      <div class="home-tabs" role="tablist" aria-label="우리 집 기록과 친구들 결과">
+        <button class="home-tab" id="tabHome" role="tab" type="button" aria-selected="true" aria-controls="paneHome" data-htab="home">🏠 우리 집 기록</button>
+        <button class="home-tab" id="tabFriends" role="tab" type="button" aria-selected="false" aria-controls="paneFriends" data-htab="friends" tabindex="-1">🐾 친구들 결과</button>
+      </div>
+      <div class="home-pane" id="paneHome" role="tabpanel" aria-labelledby="tabHome">
+        <p class="saved-note" id="savedNote">이름·품종을 바꿔 여러 아이를 테스트해 보세요</p>
+        <div class="saved-list" id="savedList"></div>
+        <p class="saved-empty" id="savedEmpty" hidden>아직 저장한 기록이 없어요. 테스트를 마치고 결과 화면에서 ‘결과 기록 저장’을 눌러 보세요 🐾</p>
+      </div>
+      <div class="home-pane" id="paneFriends" role="tabpanel" aria-labelledby="tabFriends" hidden>
+        <div class="feed-filters" id="feedFilters" role="group" aria-label="친구 종류 필터">
+          <button class="feed-chip" id="feedChipAll" type="button" data-feed-filter="all" aria-pressed="true">전체</button>
+          <button class="feed-chip" id="feedChipCat" type="button" data-feed-filter="cat" aria-pressed="false"><span aria-hidden="true">🐱</span>냥이</button>
+          <button class="feed-chip" id="feedChipDog" type="button" data-feed-filter="dog" aria-pressed="false"><span aria-hidden="true">🐶</span>멍이</button>
+        </div>
+        <p class="feed-top-badge" id="feedTopBadge" hidden></p>
+        <p class="feed-note" id="feedNote">방금 테스트한 친구들의 결과를 실시간으로 구경해 보세요</p>
+        <div class="feed-grid" id="friendFeed"></div>
+        <p class="feed-empty" id="feedEmpty" hidden>아직 올라온 친구가 없어요. 첫 번째 주인공이 되어 보세요! 🐾</p>
+      </div>
     </section>
 
     <div class="home-foot">
@@ -607,6 +695,14 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
             <div class="tc-code" id="tcCode" aria-hidden="true"></div>
             <h2 class="tc-nick" id="tcNick"></h2>
             <div class="tc-cat" id="tcCat"></div>
+            <div class="tc-photo" id="tcPhoto">
+              <div class="tc-photo-frame" id="tcPhotoFrame" hidden><img class="tc-photo-img" id="tcPhotoImg" alt="우리 아이 사진"></div>
+              <div class="tc-photo-actions">
+                <button class="photo-pill" id="photoPickBtn" type="button" aria-label="내 아이 사진 넣기"><span aria-hidden="true">📷</span><span id="photoPickLabel">내 아이 사진 넣기</span></button>
+                <button class="photo-pill ghost" id="photoResetBtn" type="button" hidden>캐릭터로</button>
+              </div>
+              <input id="photoInput" type="file" accept="image/*" hidden>
+            </div>
             <p class="tc-tag" id="tcTag"></p>
           </div>
         </div>
@@ -750,6 +846,14 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
       <button id="fbSend" class="btn btn-primary btn-lg" type="button">의견 보내기</button>
       <p class="fb-note" id="fbNote" role="status" aria-live="polite"></p>
     </div>
+  </div>
+</div>
+
+<!-- ================= FRIEND RESULT MODAL ================= -->
+<div class="modal" id="friendModal" hidden role="dialog" aria-modal="true" aria-labelledby="friendModalTitle">
+  <div class="modal-backdrop" data-close="friend"></div>
+  <div class="sheet friend-sheet">
+    <div class="friend-body" id="friendBody"></div>
   </div>
 </div>
 
@@ -1912,24 +2016,24 @@ function deviceKind(){
   }catch(e){}
   return 'p';
 }
-function encodeEventTarget(type, base){
+function encodeEventTarget(type, base, tail){
   const b = base == null ? '' : String(base);
   const v = visitorId(), d = deviceKind();
   if(type === 'page_view') return (b || '/') + (b.indexOf('?') === -1 ? '?' : '&') + 'v=' + v + '&d=' + d;
-  return (b ? b + '|' : '') + 'v=' + v + '|d=' + d;
+  return (b ? b + '|' : '') + 'v=' + v + '|d=' + d + (tail || '');
 }
 function sbHeaders(extra){
   const h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
   if(extra){ Object.keys(extra).forEach(function(k){ h[k] = extra[k]; }); }
   return h;
 }
-function trackEvent(type, base){
+function trackEvent(type, base, tail){
   if(!type || isCrawler()) return;
   try{
     const headers = sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
     fetch(SB_EVENTS, {
       method: 'POST', headers: headers,
-      body: JSON.stringify({ event_type: String(type), target: encodeEventTarget(type, base) }),
+      body: JSON.stringify({ event_type: String(type), target: encodeEventTarget(type, base, tail) }),
       keepalive: true
     }).catch(function(){});
   }catch(e){}
@@ -1951,6 +2055,322 @@ function loadTestCounter(){
   }catch(e){}
 }
 
+/* ============================================================================
+   친구들 결과 피드 — test_complete 의 |n=<이름> 만 골라 읽어 가볍게 보여 준다
+   · 이름은 보내기 전에 정제(공백·제어문자 제거, 10자)하고 금칙어·광고·연락처가 걸리면 n= 자체를 생략
+   · 피드 렌더링은 전부 esc() 로만 (XSS 0)
+   ============================================================================ */
+const FEED_OPT_KEY = 'nyangbti_feed_opt';   // '0' 저장 시 미공개, 없으면 기본 ON
+const FEED_LIMIT = 16;
+const FEED_PROFANITY_RE = /(시발|씨발|시바|씨바|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|지랄|개새끼|개색기|새끼|미친놈|미친년|좆|존나|좃나|엿먹|꺼져|닥쳐|애미|애비|느금마|엠창|창녀|보지|자지|야동|섹스|fuck|shit|bitch|asshole|porn|nigger|nigga|whore|slut|cunt|rape|xxx)/i;
+const FEED_AD_RE = /(https?:|www\.|\.(com|kr|net|org|io|ly|me|gg|tv|link|shop|xyz|co)(?![a-z])|카톡|카카오톡|텔레그램|텔레|오픈채팅|kakao|telegram|t\.me|discord|디스코드|인스타|instagram|홍보|광고|판매|구매|문의|클릭|링크)/i;
+
+function feedNameBlocked(s){
+  const t = String(s || '');
+  if(FEED_PROFANITY_RE.test(t)) return true;
+  if(FEED_AD_RE.test(t)) return true;
+  const digits = t.replace(/[^0-9]/g, '');
+  if(digits.length >= 8) return true;                    // 01012345678 · 010-1234-5678 · 8자리 연속 숫자
+  if(/(^|[^0-9])010([^0-9]|$)/.test(t)) return true;     // 010 단독
+  return false;
+}
+function sanitizeFeedName(raw){
+  let s = String(raw == null ? '' : raw);
+  // 제어문자·제로폭·방향 제어 제거
+  s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  const cp = Array.from(s);
+  if(cp.length > 10) s = cp.slice(0, 10).join('');
+  s = s.trim();
+  if(!s) return '';
+  if(feedNameBlocked(s)) return '';
+  return s;
+}
+function feedShareOptIn(){
+  const cb = $('#feedOptIn');
+  return cb ? !!cb.checked : true;
+}
+function feedShareSuffix(rawName){
+  try{
+    if(!feedShareOptIn()) return '';
+    const clean = sanitizeFeedName(rawName);
+    if(!clean) return '';
+    return '|n=' + encodeURIComponent(clean);
+  }catch(e){ return ''; }
+}
+function parseFeedRow(row){
+  if(!row) return null;
+  const parts = String(row.target || '').split('|');
+  const hm = (parts[0] || '').match(/^(cat|dog):([a-z0-9]+):([EIWCHSBR]{4})$/);
+  if(!hm) return null;
+  const species = hm[1], breedId = hm[2], code = hm[3];
+  const sp = SPECIES[species];
+  if(!sp || !sp.types[code]) return null;
+  if(getBreed(species, breedId).id !== breedId) return null;
+  let name = '';
+  for(let i = 1; i < parts.length; i++){
+    if(parts[i].slice(0, 2) === 'n='){
+      try{ name = decodeURIComponent(parts[i].slice(2)); }catch(e){ name = ''; }
+      break;
+    }
+  }
+  name = sanitizeFeedName(name);
+  if(!name) return null;   // n= 없거나 금칙어가 걸린 이름은 노출하지 않는다
+  return { id: row.id, species: species, code: code, breed: breedId, name: name, createdAt: row.created_at || '' };
+}
+function feedRelativeTime(iso){
+  const t = Date.parse(iso);
+  if(!isFinite(t)) return '';
+  const diff = Math.max(0, Date.now() - t);
+  const sec = Math.floor(diff / 1000);
+  if(sec < 60) return '방금 전';
+  const min = Math.floor(sec / 60);
+  if(min < 60) return min + '분 전';
+  const hr = Math.floor(min / 60);
+  if(hr < 24) return hr + '시간 전';
+  const day = Math.floor(hr / 24);
+  if(day < 7) return day + '일 전';
+  try{
+    const d = new Date(t);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }catch(e){ return ''; }
+}
+const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all' };
+const FEED_SB_PATH = '?select=id,created_at,target&event_type=eq.test_complete&order=id.desc&limit=30';
+const FEED_EMPTY_TEXT = '아직 올라온 친구가 없어요. 첫 번째 주인공이 되어 보세요! 🐾';
+const HOME_TAB = { current: 'home' };
+
+function feedFilteredItems(){
+  const f = FEED_STATE.filter;
+  return FEED_STATE.items.filter(function(it){ return f === 'all' || it.species === f; });
+}
+function feedEmptyText(){
+  if(FEED_STATE.filter === 'cat') return '아직 올라온 냥이가 없어요. 첫 번째 주인공이 되어 보세요! 🐾';
+  if(FEED_STATE.filter === 'dog') return '아직 올라온 멍이가 없어요. 첫 번째 주인공이 되어 보세요! 🐾';
+  return FEED_EMPTY_TEXT;
+}
+/* 현재 불러온 기록에서 유형이 2건 이상 모였을 때만 TOP 1 (0~1건이면 null → 배지 숨김) */
+function feedTopType(list){
+  if(!list || list.length < 2) return null;
+  const counts = {}, first = {};
+  let bestKey = '', bestN = 0;
+  list.forEach(function(f, i){
+    const k = f.species + ':' + f.code;
+    if(first[k] === undefined) first[k] = i;
+    counts[k] = (counts[k] || 0) + 1;
+    if(counts[k] > bestN || (counts[k] === bestN && first[k] < first[bestKey])){ bestN = counts[k]; bestKey = k; }
+  });
+  if(bestN < 2) return null;
+  const p = bestKey.split(':');
+  return { species: p[0], code: p[1], count: bestN };
+}
+function renderFeed(){
+  const grid = $('#friendFeed'), empty = $('#feedEmpty'), note = $('#feedNote'), badge = $('#feedTopBadge');
+  if(!grid || !empty || !note) return;
+  if(FEED_STATE.loading && !FEED_STATE.items.length){
+    grid.innerHTML = '';
+    if(badge) badge.hidden = true;
+    note.hidden = false;
+    note.textContent = '친구들을 불러오는 중…';
+    empty.hidden = true;
+    return;
+  }
+  const filtered = feedFilteredItems();
+  if(!filtered.length){
+    grid.innerHTML = '';
+    if(badge){ badge.textContent = ''; badge.hidden = true; }
+    note.hidden = false;
+    note.textContent = '방금 테스트한 친구들의 결과를 실시간으로 구경해 보세요';
+    empty.textContent = feedEmptyText();
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  note.hidden = false;
+  note.textContent = '방금 테스트한 친구들을 실시간으로 구경해 보세요 · 카드를 누르면 자세히 보여요';
+  const top = feedTopType(filtered);
+  if(badge){
+    if(top){
+      const tt = SPECIES[top.species].types[top.code];
+      badge.textContent = '🔥 요즘 제일 많은 유형: ' + top.code + ' ' + tt.nick + ' (' + top.count + '마리)';
+      badge.hidden = false;
+    } else {
+      badge.textContent = '';
+      badge.hidden = true;
+    }
+  }
+  grid.innerHTML = filtered.slice(0, FEED_LIMIT).map(function(f){
+    const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+    const idx = FEED_STATE.items.indexOf(f);
+    return '<button class="feed-card" type="button" data-fidx="' + idx + '" aria-label="' + escAttr(f.name + ' ' + b.name + ' ' + f.code + ' ' + t.nick + ' 결과 자세히 보기') + '" style="--f-bg:' + b.bg + ';--f-bg2:' + b.bg2 + '">'
+      + '<span class="feed-art">' + animalSVG(sp.id, t, b, 'feed-svg', true) + '</span>'
+      + '<span class="feed-name">' + esc(f.name) + '</span>'
+      + '<span class="feed-meta"><b class="feed-code">' + esc(f.code) + '</b><span class="feed-breed">' + esc(b.name) + '</span></span>'
+      + '<span class="feed-nick">' + esc(t.nick) + '</span>'
+      + '<span class="feed-time">' + esc(feedRelativeTime(f.createdAt)) + '</span>'
+      + '</button>';
+  }).join('');
+}
+function setFeedFilter(f){
+  const v = (f === 'cat' || f === 'dog') ? f : 'all';
+  FEED_STATE.filter = v;
+  $$('#feedFilters .feed-chip').forEach(function(chip){
+    chip.setAttribute('aria-pressed', chip.dataset.feedFilter === v ? 'true' : 'false');
+  });
+  renderFeed();
+}
+function loadFeed(force){
+  if(FEED_STATE.loading) return;
+  if(FEED_STATE.loaded && !force){ renderFeed(); return; }
+  FEED_STATE.loading = true;
+  FEED_STATE.error = false;
+  const seq = ++FEED_STATE.seq;
+  renderFeed();
+  try{
+    fetch(SB_EVENTS + FEED_SB_PATH, { headers: sbHeaders() })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(rows){
+        if(seq !== FEED_STATE.seq) return;
+        const list = [];
+        (Array.isArray(rows) ? rows : []).forEach(function(row){
+          const f = parseFeedRow(row);
+          if(f) list.push(f);
+        });
+        FEED_STATE.items = list;
+        FEED_STATE.error = false;
+        FEED_STATE.loading = false;
+        FEED_STATE.loaded = true;
+        renderFeed();
+      })
+      .catch(function(){
+        if(seq !== FEED_STATE.seq) return;
+        FEED_STATE.error = true;
+        FEED_STATE.loading = false;
+        FEED_STATE.loaded = true;
+        FEED_STATE.items = [];
+        renderFeed();
+      });
+  }catch(e){
+    FEED_STATE.error = true;
+    FEED_STATE.loading = false;
+    FEED_STATE.loaded = true;
+    FEED_STATE.items = [];
+    renderFeed();
+  }
+}
+function setHomeTab(tab, opts){
+  opts = opts || {};
+  const isFriends = tab === 'friends';
+  HOME_TAB.current = isFriends ? 'friends' : 'home';
+  const th = $('#tabHome'), tf = $('#tabFriends');
+  if(th){ th.setAttribute('aria-selected', isFriends ? 'false' : 'true'); th.tabIndex = isFriends ? -1 : 0; }
+  if(tf){ tf.setAttribute('aria-selected', isFriends ? 'true' : 'false'); tf.tabIndex = isFriends ? 0 : -1; }
+  const ph = $('#paneHome'), pf = $('#paneFriends');
+  if(ph) ph.hidden = isFriends;
+  if(pf) pf.hidden = !isFriends;
+  if(isFriends) loadFeed(!!opts.refresh);
+}
+function openFriendModal(idx){
+  const f = FEED_STATE.items[idx];
+  const body = $('#friendBody');
+  if(!f || !body) return;
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  const best = sp.types[t.best], worst = sp.types[t.worst];
+  const when = feedRelativeTime(f.createdAt);
+  if(!best || !worst) return;
+  body.innerHTML =
+    '<button class="icon-btn tip-modal-close" type="button" data-close="friend" aria-label="닫기">×</button>'
+    + '<div class="fd-top">'
+    + '<div class="fd-art">' + animalSVG(sp.id, t, b, '', true) + '</div>'
+    + '<h2 class="fd-name" id="friendModalTitle">' + esc(f.name) + '</h2>'
+    + '<p class="fd-sub">' + esc(b.name + ' · ' + sp.brand + (when ? ' · ' + when : '')) + '</p>'
+    + '<div class="fd-code" aria-label="MBTI 유형 ' + escAttr(f.code) + '">' + f.code.split('').map(function(L){ return '<span class="fd-tile lt-' + L + '">' + L + '</span>'; }).join('') + '</div>'
+    + '<p class="fd-nick">' + esc(t.nick) + '</p>'
+    + '<p class="fd-tag">' + esc(t.tag) + '</p>'
+    + '</div>'
+    + '<div class="fd-card"><h3>자주 하는 행동</h3><ul class="fd-list">' + t.traits.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+    + '<div class="fd-card"><h3>궁합 ' + esc(sp.child) + '</h3><div class="fd-match">'
+    + '<div class="fd-match-item"><span class="fd-match-badge">찰떡 궁합</span><span class="fd-match-code">' + esc(t.best) + '</span><span class="fd-match-nick">' + esc(best.nick) + '</span></div>'
+    + '<div class="fd-match-item worst"><span class="fd-match-badge">상극 궁합</span><span class="fd-match-code">' + esc(t.worst) + '</span><span class="fd-match-nick">' + esc(worst.nick) + '</span></div>'
+    + '</div></div>'
+    + '<div class="fd-card"><h3>찰떡 ' + esc(sp.kinds.join('·')) + ' TOP 3</h3><ul class="fd-list">' + t.top.map(function(it){ return '<li>' + esc(it.kind + ' · ' + it.name) + '</li>'; }).join('') + '</ul></div>'
+    + '<button class="btn btn-primary btn-lg" type="button" data-friend-test="' + sp.id + '">나도 해보기 🐾</button>';
+  openModal('friend');
+  body.scrollTop = 0;
+}
+
+/* ============================================================================
+   내 아이 사진 넣기 — 100% 기기 안에서만 (FileReader → canvas 리사이즈 → dataURL)
+   서버·Supabase 어디에도 보내지 않는다. 스토리 PNG 캔버스에도 같은 사진을 그린다.
+   ============================================================================ */
+const PHOTO_MAX = 720;
+function loadPhotoImage(src){
+  return new Promise(function(resolve){
+    try{
+      const img = new Image();
+      img.onload = function(){ resolve(img); };
+      img.onerror = function(){ resolve(null); };
+      img.src = src;
+    }catch(e){ resolve(null); }
+  });
+}
+function applyPhoto(dataUrl){
+  S.photo = dataUrl;
+  const im = $('#tcPhotoImg');
+  if(im){ im.src = dataUrl; im.alt = (S.result ? S.result.name + ' 사진' : '우리 아이 사진'); }
+  const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = false;
+  const cat = $('#tcCat'); if(cat) cat.hidden = true;
+  const pl = $('#photoPickLabel'); if(pl) pl.textContent = '사진 바꾸기';
+  const pb = $('#photoPickBtn'); if(pb) pb.setAttribute('aria-label', '내 아이 사진 바꾸기');
+  const rb = $('#photoResetBtn'); if(rb) rb.hidden = false;
+}
+function clearPhoto(){
+  S.photo = null;
+  const im = $('#tcPhotoImg'); if(im){ im.removeAttribute('src'); im.alt = ''; }
+  const fr = $('#tcPhotoFrame'); if(fr) fr.hidden = true;
+  const cat = $('#tcCat'); if(cat) cat.hidden = false;
+  const pl = $('#photoPickLabel'); if(pl) pl.textContent = '내 아이 사진 넣기';
+  const pb = $('#photoPickBtn'); if(pb) pb.setAttribute('aria-label', '내 아이 사진 넣기');
+  const rb = $('#photoResetBtn'); if(rb) rb.hidden = true;
+}
+function handlePhotoFile(file){
+  if(!file) return;
+  const type = String(file.type || '').toLowerCase();
+  if(type && type.indexOf('image/') !== 0){ toast('이미지 파일을 선택해 주세요'); return; }
+  try{
+    const reader = new FileReader();
+    reader.onerror = function(){ toast('이미지 파일을 선택해 주세요'); };
+    reader.onload = function(){
+      const src = String(reader.result || '');
+      if(!src || src.indexOf('data:image/') !== 0){ toast('이미지 파일을 선택해 주세요'); return; }
+      const img = new Image();
+      img.onload = function(){
+        try{
+          const nw = img.naturalWidth || img.width || 0, nh = img.naturalHeight || img.height || 0;
+          if(!nw || !nh){ toast('이미지 파일을 선택해 주세요'); return; }
+          const side = Math.min(nw, nh);
+          const out = Math.max(1, Math.min(PHOTO_MAX, Math.round(side)));
+          const cv = document.createElement('canvas');
+          cv.width = out; cv.height = out;
+          const g = cv.getContext('2d');
+          if(!g){ toast('이미지 파일을 선택해 주세요'); return; }
+          g.fillStyle = '#ffffff';
+          g.fillRect(0, 0, out, out);
+          g.drawImage(img, (nw - side) / 2, (nh - side) / 2, side, side, 0, 0, out, out);
+          let url = '';
+          try{ url = cv.toDataURL('image/jpeg', 0.9); }catch(err){ url = ''; }
+          if(!url){ toast('이미지 파일을 선택해 주세요'); return; }
+          applyPhoto(url);
+          toast('사진을 넣었어요! 스토리 카드에도 함께 나와요 🐾');
+        }catch(err){ toast('이미지 파일을 선택해 주세요'); }
+      };
+      img.onerror = function(){ toast('이미지 파일을 선택해 주세요'); };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  }catch(e){ toast('이미지 파일을 선택해 주세요'); }
+}
+
 const S = {
   species: 'cat',
   screen: 'home',
@@ -1968,7 +2388,8 @@ const S = {
   last: null,
   storyUrl: '',
   bgmOn: true,        // BGM 사용자 의도(켜짐/꺼짐) — 기본 켜짐(로드 즉시 재생 시도), 저장하지 않음
-  bgmLoaded: false    // 로드 시 data URI를 audio.src에 한 번만 넣는다(싱글 인스턴스)
+  bgmLoaded: false,   // 로드 시 data URI를 audio.src에 한 번만 넣는다(싱글 인스턴스)
+  photo: null         // 결과 화면·스토리 카드에 넣은 내 아이 사진 dataURL (기기 안에서만, 저장·전송 안 함)
 };
 
 function getBreed(spId, id){
@@ -2118,8 +2539,10 @@ function showScreen(name){
 
 function goHome(){
   S.result = null;
+  clearPhoto();
   showScreen('home');
   renderHome();
+  if(HOME_TAB.current === 'friends') loadFeed(true);
 }
 
 /* ============================================================================
@@ -2269,12 +2692,15 @@ function savedEntries(){
 function renderSaved(){
   const list = savedEntries();
   const sec = $('#savedSection');
+  const emptyEl = $('#savedEmpty');
   if(!list.length){
-    sec.hidden = true;
+    sec.hidden = false;
     $('#savedList').innerHTML = '';
+    if(emptyEl) emptyEl.hidden = false;
     return;
   }
   sec.hidden = false;
+  if(emptyEl) emptyEl.hidden = true;
   $('#savedList').innerHTML = list.map(function(e){
     const sp = SPECIES[e.species], t = sp.types[e.code], b = getBreed(e.species, e.breed);
     return '<button class="saved-chip is-' + e.species + '" type="button" data-key="' + esc(e.species + ':' + e.name + ':' + e.ts) + '">'
@@ -2295,6 +2721,7 @@ function currentName(){
 }
 
 function startQuiz(){
+  clearPhoto();
   const sp = SPECIES[S.species];
   S.items = pickQuizItems(sp);
   S.answers = new Array(S.items.length).fill(undefined);
@@ -2407,7 +2834,7 @@ function finishQuiz(){
   writeJSON(LS_LAST, result);
   S.last = result;
   S.result = result;
-  trackEvent('test_complete', result.species + ':' + result.breed + ':' + code);
+  trackEvent('test_complete', result.species + ':' + result.breed + ':' + code, feedShareSuffix(result.name));
   showScreen('analyzing');
   const paw = $('#spinPaw');
   paw.innerHTML = pawSVG(S.species === 'cat' ? '#FF8A6B' : '#D99A16');
@@ -2497,6 +2924,7 @@ function topItemHTML(i, it){
 
 function showResultEntry(entry){
   if(!isValidEntry(entry)){ goHome(); return; }
+  clearPhoto();
   const e = normalizeEntry(entry);
   const sp = SPECIES[e.species];
   const t = sp.types[e.code];
@@ -2909,7 +3337,7 @@ function loadSVGImage(svgStr){
   });
 }
 
-async function buildStoryCanvas(sp, t, breed, scores, result){
+async function buildStoryCanvas(sp, t, breed, scores, result, photo){
   const W = 1080, H = 1920;
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
@@ -2958,14 +3386,29 @@ async function buildStoryCanvas(sp, t, breed, scores, result){
     g.fillText(L, x + TS / 2, ty + TS / 2 + 8);
   });
 
-  // 캐릭터 (품종 반영 SVG)
+  // 캐릭터 (품종 반영 SVG) 또는 내 아이 사진(기기 안에서만 합성)
   cCircle(g, 540, 852, 300, 'rgba(255,255,255,.52)');
-  const img = await loadSVGImage(animalSVG(sp.id, t, breed, '', true));
-  if(img){
-    const iw = 600, ih = iw * 300 / 320;
-    g.drawImage(img, 540 - iw / 2, 852 - ih / 2 + 6, iw, ih);
+  const photoImg = photo ? await loadPhotoImage(photo) : null;
+  if(photoImg){
+    const PR = 282;
+    g.save();
+    g.beginPath(); g.arc(540, 852, PR, 0, Math.PI * 2); g.closePath(); g.clip();
+    const nw = photoImg.naturalWidth || photoImg.width || 1, nh = photoImg.naturalHeight || photoImg.height || 1;
+    const side = Math.min(nw, nh);
+    g.drawImage(photoImg, (nw - side) / 2, (nh - side) / 2, side, side, 540 - PR, 852 - PR, PR * 2, PR * 2);
+    g.restore();
+    g.beginPath(); g.arc(540, 852, PR, 0, Math.PI * 2);
+    g.lineWidth = 20; g.strokeStyle = 'rgba(255,255,255,.92)'; g.stroke();
+    g.beginPath(); g.arc(540, 852, PR + 20, 0, Math.PI * 2);
+    g.lineWidth = 8; g.strokeStyle = hexA(p.accent, .55); g.stroke();
   } else {
-    cCircle(g, 540, 852, 150, breed.fur);
+    const img = await loadSVGImage(animalSVG(sp.id, t, breed, '', true));
+    if(img){
+      const iw = 600, ih = iw * 300 / 320;
+      g.drawImage(img, 540 - iw / 2, 852 - ih / 2 + 6, iw, ih);
+    } else {
+      cCircle(g, 540, 852, 150, breed.fur);
+    }
   }
 
   // 별명
@@ -3050,7 +3493,7 @@ async function openStory(){
     const scores = (Array.isArray(r.answers) && qlist && r.answers.length === qlist.length)
       ? computeScores(sp, qlist, r.answers)
       : scoresFromBars(sp, t);
-    const cv = await buildStoryCanvas(sp, t, breed, scores, r);
+    const cv = await buildStoryCanvas(sp, t, breed, scores, r, S.photo || null);
     let url = '';
     try{ url = cv.toDataURL('image/png'); }
     catch(err){ toast('스토리 카드를 만들지 못했어요'); return; }
@@ -3328,6 +3771,56 @@ function initEvents(){
     if(entry) showResultEntry(entry);
   });
 
+  // 홈 하단 2탭 — 우리 집 기록 ↔ 친구들 결과
+  $('#tabHome').addEventListener('click', function(){ setHomeTab('home'); });
+  $('#tabFriends').addEventListener('click', function(){ setHomeTab('friends', { refresh: true }); });
+  $('#feedFilters').addEventListener('click', function(e){
+    const chip = e.target.closest('.feed-chip');
+    if(!chip) return;
+    setFeedFilter(chip.dataset.feedFilter);
+  });
+  $('#friendFeed').addEventListener('click', function(e){
+    const card = e.target.closest('.feed-card');
+    if(!card) return;
+    openFriendModal(Number(card.dataset.fidx));
+  });
+  $('#friendBody').addEventListener('click', function(e){
+    const tb = e.target.closest('[data-friend-test]');
+    if(!tb) return;
+    const spId = tb.dataset.friendTest === 'dog' ? 'dog' : 'cat';
+    closeModal('friend');
+    S.species = spId;
+    document.documentElement.setAttribute('data-species', spId);
+    renderHome();
+    showScreen('home');
+    startQuiz();
+  });
+
+  // 친구들 결과 피드 공개 토글(기본 ON · 끄면 기억)
+  const feedOpt = $('#feedOptIn');
+  if(feedOpt){
+    feedOpt.addEventListener('change', function(){
+      try{ localStorage.setItem(FEED_OPT_KEY, feedOpt.checked ? '1' : '0'); }catch(e){}
+    });
+  }
+
+  // 내 아이 사진 넣기(기기 안에서만) · 캐릭터로 되돌리기
+  $('#photoPickBtn').addEventListener('click', function(){
+    const inp = $('#photoInput');
+    if(!inp) return;
+    inp.value = '';
+    inp.click();
+  });
+  $('#photoInput').addEventListener('change', function(e){
+    const f = e.target.files && e.target.files[0];
+    try{ e.target.value = ''; }catch(err){}
+    handlePhotoFile(f);
+  });
+  $('#photoResetBtn').addEventListener('click', function(){
+    clearPhoto();
+    toast('캐릭터로 돌아왔어요');
+  });
+
   // 모달 닫기 (동적으로 생기는 팝오버 버튼도 포함하도록 위임)
   document.addEventListener('click', function(e){
     const closer = e.target.closest('[data-close]');
@@ -3340,6 +3833,7 @@ function initEvents(){
     if(e.key !== 'Escape') return;
     if(!$('#popModal').hidden) closeModal('pop');
     else if(!$('#storyModal').hidden) closeModal('story');
+    else if(!$('#friendModal').hidden) closeModal('friend');
     else if(!$('#feedbackModal').hidden) closeModal('feedback');
     else if(!$('#shareFallbackModal').hidden) closeModal('shareFallback');
     else if(!$('#tipModal').hidden) closeModal('tip');
@@ -3360,6 +3854,8 @@ function init(){
   }
   // 브랜드 발바닥 아이콘
   $('#brandMark').innerHTML = pawSVG('#4A2A1F');
+  // 피드 공개 토글 기본값(기본 ON, 한 번 끄면 그 선택 유지)
+  try{ const fo = $('#feedOptIn'); if(fo) fo.checked = localStorage.getItem(FEED_OPT_KEY) !== '0'; }catch(e){}
   initEvents();
   renderHome();
   trackEvent('page_view', '/');
