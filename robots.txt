@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meongnyang-bti.vercel.app/sitemap.xml

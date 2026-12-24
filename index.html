@@ -154,6 +154,8 @@ html[data-species="dog"] .tip-btn{background:linear-gradient(135deg,var(--accent
 .btn-ghost:disabled{opacity:.45}
 .btn-soft{background:var(--accent-soft);color:var(--accent-ink);font-size:16px}
 .btn-soft.saved{background:#E8F6EC;color:#1D7443}
+.btn-share{background:var(--accent-soft);color:var(--accent-ink);font-size:17px;box-shadow:0 8px 20px rgba(190,140,110,.16), inset 0 -3px 0 rgba(0,0,0,.04)}
+html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16), inset 0 -3px 0 rgba(0,0,0,.04)}
 
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(186,150,120,.10)}
@@ -412,6 +414,32 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
 .tip-modal-body .tip-account{margin-top:2px;background:var(--bg);border-color:var(--line-2)}
 .tip-modal-body .btn{margin-top:6px}
 
+/* ---------- 첫 화면 카운터 · 의견(피드백) 버튼 · 공유 문구 폴백 ---------- */
+.home-count{margin:16px auto 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.home-foot,.res-foot{display:flex;justify-content:center;margin-top:12px}
+.foot-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;letter-spacing:-.01em}
+.foot-link:active{transform:scale(.96)}
+#feedbackModal,#shareFallbackModal{align-items:center;padding:18px}
+.fb-sheet{max-width:400px}
+#feedbackModal.open .fb-sheet,#shareFallbackModal.open .fb-sheet{opacity:1;transform:none}
+.fb-body{position:relative;display:grid;gap:10px;flex:1;min-height:0;padding:24px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
+.fb-sub{font-size:13px;line-height:1.55;color:var(--muted);word-break:keep-all;padding-right:36px}
+.fb-stars{display:flex;justify-content:center;gap:2px}
+.fb-star{width:44px;height:44px;border-radius:14px;font-size:27px;line-height:1;color:#DCC9BA;transition:transform .12s,color .15s}
+.fb-star.on{color:#F5A623}
+.fb-star:active{transform:scale(.9)}
+.fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fb-kind{min-height:44px;padding:0 8px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2);transition:background .15s,border-color .15s,color .15s}
+.fb-kind[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.fb-label{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:-5px}
+.fb-input,.fb-text{width:100%;padding:11px 13px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--bg);font:inherit;font-size:15px;color:var(--ink);line-height:1.45;-webkit-appearance:none;appearance:none}
+.fb-input{min-height:44px}
+.fb-text{min-height:76px;resize:vertical}
+.fb-input::placeholder,.fb-text::placeholder{color:#A8968A}
+.fb-note{min-height:18px;font-size:12.5px;font-weight:600;color:#B4452B;text-align:center;line-height:1.4;word-break:keep-all}
+.fb-note.ok{color:#1D7443}
+.share-fallback-text{min-height:96px;font-size:14px;user-select:text;-webkit-user-select:text}
+
 /* ---------- wide ---------- */
 @media (min-width:920px){
   .app{padding-left:36px;padding-right:36px}
@@ -519,10 +547,16 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
       </div>
     </div>
 
+    <p class="home-count" id="homeCounter" hidden aria-live="polite"></p>
+
     <section class="saved" id="savedSection" hidden>
       <div class="saved-head"><h2 class="saved-title">우리 집 기록</h2><span class="saved-note">이름·품종을 바꿔 여러 아이를 테스트해 보세요</span></div>
       <div class="saved-list" id="savedList"></div>
     </section>
+
+    <div class="home-foot">
+      <button class="foot-link" id="homeFeedbackBtn" type="button"><span aria-hidden="true">💬</span><span>의견·품종 요청</span></button>
+    </div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -597,6 +631,7 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
           <div class="top-list" id="top3List"></div>
         </div>
         <div class="res-actions">
+          <button id="shareResultBtn" class="btn btn-share btn-lg" type="button"><span aria-hidden="true">💬</span><span>친구한테 공유하기</span></button>
           <button id="storyBtn" class="btn btn-primary btn-xl" type="button"><span>인스타 스토리 카드 저장 (9:16)</span><small>1080 × 1920 PNG</small></button>
           <div class="row2">
             <button id="retryBtn" class="btn btn-ghost" type="button">다시 하기</button>
@@ -611,6 +646,9 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
             <p class="tip-bank">KB국민은행 · <b id="tipAccountNumber">68880200104027</b></p>
             <button id="tipCopyBtn" class="tip-copy" type="button">복사</button>
           </div>
+        </div>
+        <div class="res-foot">
+          <button class="foot-link" id="resultFeedbackBtn" type="button"><span aria-hidden="true">💬</span><span>의견·품종 요청</span></button>
         </div>
       </div>
     </div>
@@ -678,6 +716,51 @@ html[data-species="dog"] .tip-card{background:linear-gradient(180deg,#FFFDF3,#FF
         <button id="tipModalCopyBtn" class="tip-copy" type="button">복사</button>
       </div>
       <button class="btn btn-primary btn-lg" type="button" data-close="tip">계속 테스트하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FEEDBACK MODAL ================= -->
+<div class="modal" id="feedbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="modal-backdrop" data-close="feedback"></div>
+  <div class="sheet tip-sheet fb-sheet">
+    <div class="fb-body">
+      <button class="icon-btn tip-modal-close" type="button" data-close="feedback" aria-label="닫기">×</button>
+      <h2 class="tip-modal-title" id="fbTitle">의견 보내기 💬</h2>
+      <p class="fb-sub">불편한 점, 버그, 없는 품종 요청까지 한 줄로 편하게 남겨 주세요.</p>
+      <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="별점">
+        <button class="fb-star" type="button" data-star="1" role="radio" aria-label="1점" aria-checked="false">★</button>
+        <button class="fb-star" type="button" data-star="2" role="radio" aria-label="2점" aria-checked="false">★</button>
+        <button class="fb-star" type="button" data-star="3" role="radio" aria-label="3점" aria-checked="false">★</button>
+        <button class="fb-star" type="button" data-star="4" role="radio" aria-label="4점" aria-checked="false">★</button>
+        <button class="fb-star" type="button" data-star="5" role="radio" aria-label="5점" aria-checked="false">★</button>
+      </div>
+      <div class="fb-kinds" id="fbKinds" role="group" aria-label="의견 유형">
+        <button class="fb-kind" type="button" data-kind="후기" aria-pressed="true">후기</button>
+        <button class="fb-kind" type="button" data-kind="버그" aria-pressed="false">버그</button>
+        <button class="fb-kind" type="button" data-kind="품종 요청" aria-pressed="false">품종 요청</button>
+        <button class="fb-kind" type="button" data-kind="기타" aria-pressed="false">기타</button>
+      </div>
+      <label class="fb-label" for="fbBody">한줄 내용</label>
+      <textarea class="fb-text" id="fbBody" rows="3" maxlength="500" placeholder="예) 스핑크스도 추가해 주세요!"></textarea>
+      <label class="fb-label" for="fbNick">닉네임 (선택)</label>
+      <input class="fb-input" id="fbNick" type="text" maxlength="20" placeholder="익명" autocomplete="off" enterkeyhint="done">
+      <button id="fbSend" class="btn btn-primary btn-lg" type="button">의견 보내기</button>
+      <p class="fb-note" id="fbNote" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SHARE FALLBACK MODAL ================= -->
+<div class="modal" id="shareFallbackModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareFallbackTitle">
+  <div class="modal-backdrop" data-close="shareFallback"></div>
+  <div class="sheet tip-sheet fb-sheet">
+    <div class="fb-body">
+      <button class="icon-btn tip-modal-close" type="button" data-close="shareFallback" aria-label="닫기">×</button>
+      <h2 class="tip-modal-title" id="shareFallbackTitle">공유 문구를 복사해 주세요</h2>
+      <p class="fb-sub">아래 문구를 길게 눌러 전체 선택한 뒤 복사해서 친구에게 보내 주세요.</p>
+      <textarea class="fb-text share-fallback-text" id="shareFallbackText" rows="4" readonly></textarea>
+      <button class="btn btn-primary btn-lg" type="button" data-close="shareFallback">확인</button>
     </div>
   </div>
 </div>
@@ -1759,6 +1842,113 @@ const SS_QPREV = 'nyangbti_qprev_'; // 회차마다 뽑힌 문항 ID (sessionSto
 function readJSON(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
 function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
+/* ============================================================================
+   한국어 조사 — 받침에 맞춰 이/가 · 을/를 · 은/는 · 와/과 를 고른다
+   ============================================================================ */
+function josa(word, withBatchim, withoutBatchim){
+  const s = String(word == null ? '' : word).trim();
+  if(!s) return withoutBatchim;
+  const last = s.charAt(s.length - 1);
+  const ch = s.charCodeAt(s.length - 1);
+  let has = false;
+  if(ch >= 0xAC00 && ch <= 0xD7A3){ has = ((ch - 0xAC00) % 28) !== 0; }
+  else if(ch >= 48 && ch <= 57){ has = '013678'.indexOf(last) >= 0; }
+  else if(/[A-Za-z]/.test(last)){ has = /[bcdklmnprstxz]/i.test(last); }
+  return has ? withBatchim : withoutBatchim;
+}
+
+/* ============================================================================
+   방문자·행동 통계 — Supabase 무료 플랜 · 익명 방문자(v 8자) · 기기 구분(m/p)
+   테이블: meongnyang_events (공모집의 gongmozip_events 와는 분리)
+   이벤트: page_view · test_complete · share_click · story_save · feedback_send
+   실패해도 화면·동작에는 영향이 없다(조용히 무시).
+   ============================================================================ */
+const SB_URL = 'https://ivihcewzvcqurvmqwgqv.supabase.co';
+const SB_KEY = 'sb_publishable_mdPCf9QjjvbQzy54puNE9A_ovkRvqUV';
+const SB_EVENTS = SB_URL + '/rest/v1/meongnyang_events';
+const SB_FEEDBACK = SB_URL + '/rest/v1/meongnyang_feedback';
+const SHARE_URL = 'https://meongnyang-bti.vercel.app/?v=1';
+const VISITOR_KEY = 'nyangbti_v';
+const VISITOR_ALPHABET = 'abcdefghijkmnpqrstuvwxyz23456789';
+const VISITOR_RE = /^[a-z0-9]{8,12}$/;
+const CRAWLER_RE = /Googlebot|bingbot|Yeti|NaverBot|Daumoa|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|facebookexternalhit|Twitterbot|Discordbot|Slackbot|TelegramBot|Embedly|Iframely|AdsBot-Google|Mediapartners-Google|Google-InspectionTool/i;
+let visitorCache = '';
+
+function randomVisitorId(){
+  let out = '', i;
+  try{
+    if(typeof crypto !== 'undefined' && crypto && crypto.getRandomValues && typeof Uint8Array !== 'undefined'){
+      const buf = new Uint8Array(8);
+      crypto.getRandomValues(buf);
+      for(i = 0; i < 8; i++) out += VISITOR_ALPHABET.charAt(buf[i] % VISITOR_ALPHABET.length);
+      return out;
+    }
+  }catch(e){ out = ''; }
+  for(i = 0; i < 8; i++) out += VISITOR_ALPHABET.charAt(Math.floor(Math.random() * VISITOR_ALPHABET.length));
+  return out;
+}
+function visitorId(){
+  if(visitorCache) return visitorCache;
+  let stored = '';
+  try{ stored = String(localStorage.getItem(VISITOR_KEY) || ''); }catch(e){ stored = ''; }
+  if(!VISITOR_RE.test(stored)){
+    stored = randomVisitorId();
+    try{ localStorage.setItem(VISITOR_KEY, stored); }catch(e){}
+  }
+  visitorCache = stored;
+  return stored;
+}
+function userAgentString(){ try{ return String(navigator.userAgent || ''); }catch(e){ return ''; } }
+function isCrawler(){ const ua = userAgentString(); return !!ua && CRAWLER_RE.test(ua); }
+function deviceKind(){
+  try{
+    const ua = userAgentString();
+    if(/Mobi|Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua)) return 'm';
+    if(/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints) > 1) return 'm';
+    const w = Number(window.innerWidth) || 0;
+    if(w > 0 && w <= 768) return 'm';
+  }catch(e){}
+  return 'p';
+}
+function encodeEventTarget(type, base){
+  const b = base == null ? '' : String(base);
+  const v = visitorId(), d = deviceKind();
+  if(type === 'page_view') return (b || '/') + (b.indexOf('?') === -1 ? '?' : '&') + 'v=' + v + '&d=' + d;
+  return (b ? b + '|' : '') + 'v=' + v + '|d=' + d;
+}
+function sbHeaders(extra){
+  const h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+  if(extra){ Object.keys(extra).forEach(function(k){ h[k] = extra[k]; }); }
+  return h;
+}
+function trackEvent(type, base){
+  if(!type || isCrawler()) return;
+  try{
+    const headers = sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
+    fetch(SB_EVENTS, {
+      method: 'POST', headers: headers,
+      body: JSON.stringify({ event_type: String(type), target: encodeEventTarget(type, base) }),
+      keepalive: true
+    }).catch(function(){});
+  }catch(e){}
+}
+/* 첫 화면 하단 카운터 — 실제 DB의 test_complete 누적 수 (0이거나 실패하면 숨김) */
+function loadTestCounter(){
+  const el = $('#homeCounter');
+  if(!el || isCrawler()) return;
+  try{
+    fetch(SB_EVENTS + '?select=id&event_type=eq.test_complete&limit=1', {
+      headers: sbHeaders({ 'Prefer': 'count=exact', 'Range-Unit': 'items', 'Range': '0-0' })
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const cr = r.headers.get('Content-Range') || '';
+      const m = cr.match(/\/(\d+)\s*$/);
+      const n = m ? parseInt(m[1], 10) : 0;
+      if(n > 0){ el.textContent = '지금까지 ' + n.toLocaleString('ko-KR') + '마리가 테스트했어요 🐾'; el.hidden = false; }
+    }).catch(function(){});
+  }catch(e){}
+}
+
 const S = {
   species: 'cat',
   screen: 'home',
@@ -2215,6 +2405,7 @@ function finishQuiz(){
   writeJSON(LS_LAST, result);
   S.last = result;
   S.result = result;
+  trackEvent('test_complete', result.species + ':' + result.breed + ':' + code);
   showScreen('analyzing');
   const paw = $('#spinPaw');
   paw.innerHTML = pawSVG(S.species === 'cat' ? '#FF8A6B' : '#D99A16');
@@ -2464,6 +2655,7 @@ function closeModal(id){
   if(!m || m.hidden) return;
   m.classList.remove('open');
   setTimeout(function(){
+    if(m.classList.contains('open')) return;   // 그 사이 다시 열렸으면 닫지 않는다
     m.hidden = true;
     if(!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
   }, 200);
@@ -2524,6 +2716,121 @@ function copyTipAccount(sourceId, btnId){
   } else {
     fallbackCopyText(text, done, el);
   }
+}
+
+/* ============================================================================
+   친구한테 공유하기 (Web Share API → 링크 복사 → 문구 선택 폴백)
+   ============================================================================ */
+function shareTextForResult(){
+  if(!S.result) return { title: '', text: '', url: SHARE_URL };
+  const r = S.result, sp = SPECIES[r.species], t = sp.types[r.code], breed = getBreed(r.species, r.breed);
+  const cleanBreed = String(breed.name || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  const text = '우리 ' + r.name + (cleanBreed ? '(' + cleanBreed + ')' : '') + josa(r.name, '은', '는') + ' ' + t.code + ' (' + t.nick + ') 나왔어! 🐾 너네 아이는 뭐 나올까?';
+  return { title: '멍냥BTI — 우리 아이 성격 & 장난감 취향 테스트', text: text, url: SHARE_URL };
+}
+function legacyCopyText(text){
+  let copied = false;
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    copied = document.execCommand('copy');
+    document.body.removeChild(ta);
+  }catch(e){ copied = false; }
+  return copied;
+}
+function copyShareText(full){
+  const done = function(){ toast('공유 링크와 문구를 복사했어요!'); };
+  const failed = function(){
+    const box = $('#shareFallbackText');
+    if(box) box.value = full;
+    openModal('shareFallback');
+    setTimeout(function(){ try{ box.focus(); box.select(); }catch(e){} }, 80);
+    toast('공유 문구를 길게 눌러 복사해 주세요');
+  };
+  const tryLegacy = function(){ if(legacyCopyText(full)) done(); else failed(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ navigator.clipboard.writeText(full).then(done, tryLegacy); return; }catch(e){}
+  }
+  tryLegacy();
+}
+function shareResult(){
+  if(!S.result) return;
+  const r = S.result;
+  const p = shareTextForResult();
+  if(!p.text) return;
+  trackEvent('share_click', r.species + ':' + r.code);
+  const full = p.text + '\n' + p.url;
+  if(typeof navigator !== 'undefined' && navigator && typeof navigator.share === 'function'){
+    let res;
+    try{ res = navigator.share({ title: p.title, text: p.text, url: p.url }); }
+    catch(err){ copyShareText(full); return; }
+    if(res && typeof res.then === 'function'){
+      res.then(function(){}, function(err){
+        if(err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 닫은 경우는 조용히
+        copyShareText(full);
+      });
+      return;
+    }
+    return;
+  }
+  copyShareText(full);
+}
+
+/* ============================================================================
+   의견 · 품종 요청 (Supabase meongnyang_feedback · INSERT 만 허용)
+   ============================================================================ */
+const FB = { rating: 5, kind: '후기', sending: false };
+function fbSync(){
+  $$('#fbStars .fb-star').forEach(function(b){
+    const n = Number(b.dataset.star);
+    b.classList.toggle('on', n <= FB.rating);
+    b.setAttribute('aria-checked', n === FB.rating ? 'true' : 'false');
+  });
+  $$('#fbKinds .fb-kind').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.kind === FB.kind ? 'true' : 'false'); });
+}
+function fbNote(msg, ok){
+  const el = $('#fbNote');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('ok', !!ok);
+}
+function openFeedback(){
+  fbNote('');
+  fbSync();
+  openModal('feedback');
+}
+function sendFeedback(){
+  if(FB.sending) return;
+  const bodyEl = $('#fbBody');
+  const body = String((bodyEl && bodyEl.value) || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  if(!body){ fbNote('한줄 내용을 적어 주세요'); try{ bodyEl.focus(); }catch(e){} return; }
+  const nickEl = $('#fbNick');
+  const nick = String((nickEl && nickEl.value) || '').replace(/\s+/g, ' ').trim().slice(0, 20) || '익명';
+  const btn = $('#fbSend');
+  FB.sending = true; btn.disabled = true; btn.textContent = '보내는 중…';
+  fbNote('');
+  const payload = {
+    kind: FB.kind, rating: FB.rating, body: body, nickname: nick,
+    species: (S.result && S.screen === 'result') ? S.result.species : S.species,
+    visitor: visitorId(), device: deviceKind()
+  };
+  const headers = sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
+  fetch(SB_FEEDBACK, { method: 'POST', headers: headers, body: JSON.stringify(payload) })
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      if(bodyEl) bodyEl.value = '';
+      if(nickEl) nickEl.value = '';
+      closeModal('feedback');
+      toast('의견 고마워요! 🐾');
+      trackEvent('feedback_send', FB.kind);
+    })
+    .catch(function(){
+      fbNote('지금은 의견을 보낼 수 없어요. 잠시 뒤 다시 시도해 주세요');
+    })
+    .then(function(){ FB.sending = false; btn.disabled = false; btn.textContent = '의견 보내기'; });
 }
 
 /* ============================================================================
@@ -2937,6 +3244,24 @@ function initEvents(){
   $('#galleryBtnResult').addEventListener('click', function(){ if(S.result) openGallery(S.result.species); });
   $('#saveBtn').addEventListener('click', function(){ saveToHistory(); });
   $('#storyBtn').addEventListener('click', function(){ openStory(); });
+  $('#shareResultBtn').addEventListener('click', function(){ shareResult(); });
+  $('#storyDownload').addEventListener('click', function(){ if(S.result) trackEvent('story_save', S.result.species + ':' + S.result.code); });
+  $('#homeFeedbackBtn').addEventListener('click', function(){ openFeedback(); });
+  $('#resultFeedbackBtn').addEventListener('click', function(){ openFeedback(); });
+  $('#fbStars').addEventListener('click', function(e){
+    const b = e.target.closest('.fb-star');
+    if(!b) return;
+    FB.rating = Number(b.dataset.star) || 5;
+    fbNote(''); fbSync();
+  });
+  $('#fbKinds').addEventListener('click', function(e){
+    const b = e.target.closest('.fb-kind');
+    if(!b) return;
+    FB.kind = b.dataset.kind || '기타';
+    fbNote(''); fbSync();
+  });
+  $('#fbBody').addEventListener('input', function(){ if($('#fbNote').textContent) fbNote(''); });
+  $('#fbSend').addEventListener('click', function(){ sendFeedback(); });
   $('#tipCopyBtn').addEventListener('click', function(){ copyTipAccount(); });
   $('#tipHeaderBtn').addEventListener('click', function(){ openModal('tip'); });
   $('#tipModalCopyBtn').addEventListener('click', function(){ copyTipAccount('tipModalAccountNumber', 'tipModalCopyBtn'); });
@@ -3013,6 +3338,8 @@ function initEvents(){
     if(e.key !== 'Escape') return;
     if(!$('#popModal').hidden) closeModal('pop');
     else if(!$('#storyModal').hidden) closeModal('story');
+    else if(!$('#feedbackModal').hidden) closeModal('feedback');
+    else if(!$('#shareFallbackModal').hidden) closeModal('shareFallback');
     else if(!$('#tipModal').hidden) closeModal('tip');
     else if(!$('#galleryModal').hidden) closeGallery();
   });
@@ -3026,13 +3353,15 @@ function init(){
   const last = readJSON(LS_LAST, null);
   if(isValidEntry(last)){
     S.last = normalizeEntry(last);
-    S.species = S.last.species;
+    // 새로고침·최초 진입 시에는 항상 기본값 냥BTI(cat)로 시작한다 (저장된 마지막 기록은 '우리 집 기록' 칩으로 남는다)
     if(S.last.breed) S.breed[S.last.species] = S.last.breed;
   }
   // 브랜드 발바닥 아이콘
   $('#brandMark').innerHTML = pawSVG('#4A2A1F');
   initEvents();
   renderHome();
+  trackEvent('page_view', '/');
+  loadTestCounter();
   setTimeout(function(){
     if(S.screen === 'home'){
       const sel = $('#breedCarousel .breed-card[aria-selected="true"]');
