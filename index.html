@@ -1997,7 +1997,11 @@ function josa(word, withBatchim, withoutBatchim){
 /* ============================================================================
    방문자·행동 통계 — Supabase 무료 플랜 · 익명 방문자(v 8자) · 기기 구분(m/p)
    테이블: meongnyang_events (공모집의 gongmozip_events 와는 분리)
-   이벤트: page_view · test_complete · share_click · story_save · feedback_send
+   이벤트: page_view(유입·환경 확장) · test_start · breed_select · test_progress · test_restart · pet_switch · dwell
+           test_complete · share_click · share_copy · story_save · photo_share · photo_report
+           feedback_send · donate_open · donate_copy · contact_click
+   개인정보(IP·이름·정확한 위치·기기 지문)는 절대 수집하지 않는다 — 익명 랜덤 v 8자와 UA를 짧은 라벨로만 분류.
+   테스트/봇 오염 차단: file:// · localhost/127.0.0.1 · navigator.webdriver · URL ?notrack=1 · 크롤러 UA
    실패해도 화면·동작에는 영향이 없다(조용히 무시).
    ============================================================================ */
 const SB_URL = 'https://ivihcewzvcqurvmqwgqv.supabase.co';
@@ -2010,6 +2014,21 @@ const VISITOR_ALPHABET = 'abcdefghijkmnpqrstuvwxyz23456789';
 const VISITOR_RE = /^[a-z0-9]{8,12}$/;
 const CRAWLER_RE = /Googlebot|bingbot|Yeti|NaverBot|Daumoa|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|facebookexternalhit|Twitterbot|Discordbot|Slackbot|TelegramBot|Embedly|Iframely|AdsBot-Google|Mediapartners-Google|Google-InspectionTool/i;
 let visitorCache = '';
+const VISIT_KEY = 'nyangbti_visit';   // 최초 방문(new=1) 판별용 — 첫 방문 시각만 저장(개인정보 아님)
+/* 테스트·봇 기록 오염 차단 — 아래 중 하나면 Supabase 로 아무것도 보내지 않는다 */
+const TRACK_OFF = (function(){
+  try{
+    const loc = typeof location !== 'undefined' ? location : null;
+    if(!loc) return true;
+    if(loc.protocol === 'file:') return true;
+    const host = String(loc.hostname || '').toLowerCase();
+    if(host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host === '[::1]') return true;
+    if(typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) return true;
+    const raw = String(loc.search || '') + '&' + String(loc.hash || '').replace(/^#/, '');
+    if(/(?:^|[?&#])notrack=1(?:&|$)/.test(raw)) return true;
+  }catch(e){ return true; }
+  return false;
+})();
 
 function randomVisitorId(){
   let out = '', i;
@@ -2047,10 +2066,141 @@ function deviceKind(){
   }catch(e){}
   return 'p';
 }
+/* ---------- 유입 경로 · 기기 환경 · 최초 방문 라벨 (모두 짧은 토큰만) ---------- */
+function cleanToken(v, max){
+  return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, max || 24);
+}
+function cleanKoToken(v, max){
+  return String(v == null ? '' : v).replace(/[^0-9A-Za-z\uAC00-\uD7A3().·_-]/g, '').slice(0, max || 24);
+}
+const REF_SRC_MAP = {
+  naver: 'naver', daum: 'daum', google: 'google', kakao: 'kakao', kakaotalk: 'kakao', instagram: 'instagram', ig: 'instagram',
+  threads: 'threads', twitter: 'twitter', x: 'twitter', youtube: 'youtube', facebook: 'facebook', fb: 'facebook', tiktok: 'tiktok',
+  band: 'band', line: 'line', telegram: 'telegram', pinterest: 'pinterest', linkedin: 'linkedin', bing: 'bing',
+  dcinside: 'dcinside', clien: 'clien', everytime: 'everytime', karrot: 'karrot', 'naver.com': 'naver', 'threads.net': 'threads',
+  'threads.com': 'threads', 'instagram.com': 'instagram', 'google.com': 'google', 'daum.net': 'daum', 'kakao.com': 'kakao'
+};
+function referrerSource(){
+  // 1) utm_source 가 있으면 우선 (쿼리스트링 → 해시 쿼리 순)
+  let utm = '';
+  try{
+    const p = new URLSearchParams(location.search || '');
+    utm = String(p.get('utm_source') || '').trim().toLowerCase();
+    if(!utm){
+      const h = String(location.hash || '');
+      const qi = h.indexOf('?');
+      if(qi >= 0){ const hp = new URLSearchParams(h.slice(qi + 1)); utm = String(hp.get('utm_source') || '').trim().toLowerCase(); }
+    }
+  }catch(e){ utm = ''; }
+  if(utm){
+    if(REF_SRC_MAP[utm]) return REF_SRC_MAP[utm];
+    const u = cleanToken(utm, 20);
+    if(u) return u;
+  }
+  // 2) document.referrer 호스트 분류
+  let host = '';
+  try{
+    const ref = String(document.referrer || '');
+    if(ref){ host = String(new URL(ref).hostname || '').toLowerCase().replace(/^www\./, ''); }
+  }catch(e){ host = ''; }
+  let self = '';
+  try{ self = String(location.hostname || '').toLowerCase().replace(/^www\./, ''); }catch(e){ self = ''; }
+  if(!host || (self && host === self)) return 'direct';
+  if(/(^|\.)naver\.com$/.test(host) || host === 'naver.me') return 'naver';
+  if(/(^|\.)google\.[a-z.]+$/.test(host)) return 'google';
+  if(/(^|\.)daum\.net$/.test(host) || host === 'daum.net') return 'daum';
+  if(host.indexOf('kakao') === 0 || /(^|\.)kakao\.(com|co\.kr)$/.test(host)) return 'kakao';
+  if(/(^|\.)instagram\.com$/.test(host)) return 'instagram';
+  if(/(^|\.)threads\.(net|com)$/.test(host)) return 'threads';
+  if(/(^|\.)(twitter\.com|x\.com|t\.co)$/.test(host)) return 'twitter';
+  if(/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'youtube';
+  if(/(^|\.)facebook\.com$/.test(host)) return 'facebook';
+  if(/(^|\.)tiktok\.com$/.test(host)) return 'tiktok';
+  if(/(^|\.)band\.us$/.test(host)) return 'band';
+  if(/(^|\.)line\.me$/.test(host)) return 'line';
+  if(/(^|\.)t\.me$/.test(host)) return 'telegram';
+  if(/(^|\.)bing\.com$/.test(host)) return 'bing';
+  if(/(^|\.)pinterest\.[a-z.]+$/.test(host)) return 'pinterest';
+  return cleanToken(host, 28) || 'other';
+}
+/* os-브라우저(또는 인앱) — ios-insta · ios-safari · and-insta · and-kakao · and-chrome · win-chrome · mac-safari · other */
+function envLabel(){
+  const ua = userAgentString();
+  if(!ua) return 'other';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints) > 1);
+  const isAndroid = !isIOS && /Android/i.test(ua);
+  const isWin = /Windows NT|Windows Phone|IEMobile/i.test(ua);
+  const isMac = !isIOS && !isWin && !isAndroid && /Macintosh|Mac OS X/i.test(ua);
+  let app = '';
+  if(/Threads/i.test(ua)) app = 'threads';
+  else if(/Instagram/i.test(ua)) app = 'insta';
+  else if(/KAKAOTALK/i.test(ua)) app = 'kakao';
+  else if(/NAVER\(inapp|NAVER/i.test(ua)) app = 'naver';
+  else if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Facebook/i.test(ua)) app = 'fb';
+  else if(/TikTok|BytedanceWebview|musical_ly|Bytedance|trill/i.test(ua)) app = 'tiktok';
+  else if(/\bLine\//i.test(ua) || /LineApp/i.test(ua)) app = 'line';
+  else if(/\bBand\//i.test(ua) || /bandapp/i.test(ua)) app = 'band';
+  let os = 'other';
+  if(isIOS) os = 'ios';
+  else if(isAndroid) os = 'and';
+  else if(isWin) os = 'win';
+  else if(isMac) os = 'mac';
+  if(app) return os === 'other' ? 'other' : os + '-' + app;
+  let br = 'other';
+  if(/EdgA|EdgiOS|Edg\//i.test(ua)) br = 'edge';
+  else if(/SamsungBrowser/i.test(ua)) br = 'samsung';
+  else if(/Whale/i.test(ua)) br = 'whale';
+  else if(/Opera|OPR\//i.test(ua)) br = 'opera';
+  else if(/CriOS|Chrome\/|Chromium/i.test(ua)) br = 'chrome';
+  else if(/Firefox|FxiOS/i.test(ua)) br = 'firefox';
+  else if(/Safari/i.test(ua)) br = 'safari';
+  if(os === 'other') return 'other';
+  return os + '-' + br;
+}
+function langLabel(){
+  let l = '';
+  try{ l = String(navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase(); }catch(e){ l = ''; }
+  l = l.split(/[-_]/)[0].replace(/[^a-z]/g, '').slice(0, 5);
+  return l || 'other';
+}
+function landLabel(){
+  let path = '/';
+  try{ path = String(location.pathname || '/'); }catch(e){ path = '/'; }
+  path = path.replace(/[^A-Za-z0-9/_.-]/g, '').slice(0, 40) || '/';
+  let q = '';
+  try{ q = String(location.search || ''); }catch(e){ q = ''; }
+  if(/[?&]v=/.test(q)) return path + '~share';   // 공유 링크(SHARE_URL = ?v=1)로 들어온 경우
+  if(q && q !== '?') return path + '~q';         // 그 밖의 쿼리로 들어온 경우
+  return path;
+}
+let newVisitorCache = null;
+function isNewVisitor(){
+  if(newVisitorCache !== null) return newVisitorCache;
+  let hadVisitor = false, hadVisit = false;
+  try{
+    hadVisitor = VISITOR_RE.test(String(localStorage.getItem(VISITOR_KEY) || ''));
+    hadVisit = !!String(localStorage.getItem(VISIT_KEY) || '');
+  }catch(e){}
+  newVisitorCache = !(hadVisitor || hadVisit);
+  try{ if(!hadVisit) localStorage.setItem(VISIT_KEY, String(Date.now())); }catch(e){}
+  return newVisitorCache;
+}
+let pageMetaCache = null;
+function pageMeta(){
+  if(pageMetaCache) return pageMetaCache;
+  const nw = isNewVisitor() ? '1' : '0';   // visitorId() 보다 먼저 계산해야 최초 방문을 정확히 잡는다
+  pageMetaCache = { ref: referrerSource(), env: envLabel(), nw: nw, lang: langLabel(), land: landLabel() };
+  return pageMetaCache;
+}
 function encodeEventTarget(type, base, tail){
   const b = base == null ? '' : String(base);
+  if(type === 'page_view'){
+    const m = pageMeta();   // isNewVisitor() → visitorId() 순서 유지
+    const vs = visitorId(), ds = deviceKind();
+    return (b || '/') + (b.indexOf('?') === -1 ? '?' : '&') + 'v=' + vs + '&d=' + ds
+      + '&ref=' + m.ref + '&env=' + m.env + '&new=' + m.nw + '&lang=' + m.lang + '&land=' + m.land;
+  }
   const v = visitorId(), d = deviceKind();
-  if(type === 'page_view') return (b || '/') + (b.indexOf('?') === -1 ? '?' : '&') + 'v=' + v + '&d=' + d;
   return (b ? b + '|' : '') + 'v=' + v + '|d=' + d + (tail || '');
 }
 function sbHeaders(extra){
@@ -2059,7 +2209,7 @@ function sbHeaders(extra){
   return h;
 }
 function trackEvent(type, base, tail){
-  if(!type || isCrawler()) return;
+  if(!type || TRACK_OFF || isCrawler()) return;
   try{
     const headers = sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
     fetch(SB_EVENTS, {
@@ -2069,10 +2219,64 @@ function trackEvent(type, base, tail){
     }).catch(function(){});
   }catch(e){}
 }
+
+/* ---------- 체류 시간(dwell) — 화면을 떠날 때 5초 이상이면 1회 전송 ---------- */
+const DWELL = { start: Date.now(), reported: false };
+function dwellReport(src){
+  try{
+    if(TRACK_OFF || isCrawler()) return;
+    const sec = Math.round((Date.now() - DWELL.start) / 1000);
+    if(!isFinite(sec) || sec < 5) return;
+    trackEvent('dwell', 'sec=' + Math.min(Math.round(sec), 86400), '|src=' + (src || 'hide'));
+  }catch(e){}
+}
+try{
+  document.addEventListener('visibilitychange', function(){
+    try{
+      if(document.visibilityState === 'hidden'){
+        if(!DWELL.reported){ DWELL.reported = true; dwellReport('hide'); }
+      } else if(document.visibilityState === 'visible'){
+        DWELL.reported = false;
+      }
+    }catch(e){}
+  });
+  window.addEventListener('pagehide', function(){
+    if(DWELL.reported) return;
+    DWELL.reported = true;
+    dwellReport('exit');
+  });
+  window.addEventListener('pageshow', function(e){
+    if(e && e.persisted){ DWELL.start = Date.now(); DWELL.reported = false; }   // bfcache 복귀
+  });
+}catch(e){}
+
+/* ---------- 테스트 퍼널 상태 (테스트 시작마다 초기화) ---------- */
+const TEST_FLOW = { sent: {} };
+function trackTestProgress(answered, total){
+  try{
+    if(!total || answered <= 0) return;
+    const pct = Math.round(answered / total * 100);
+    [25, 50, 75].forEach(function(p){
+      if(pct >= p && !TEST_FLOW.sent[p]){
+        TEST_FLOW.sent[p] = true;
+        trackEvent('test_progress', 'p=' + p + '|pet=' + S.species);
+      }
+    });
+  }catch(e){}
+}
+let lastBreedTracked = {};
+function trackBreedSelect(spId, id){
+  try{
+    if(lastBreedTracked[spId] === id) return;
+    lastBreedTracked[spId] = id;
+    const b = getBreed(spId, id);
+    trackEvent('breed_select', 'pet=' + spId + '|breed=' + (cleanKoToken(b && b.name, 24) || id));
+  }catch(e){}
+}
 /* 첫 화면 하단 카운터 — 실제 DB의 test_complete 누적 수 (0이거나 실패하면 숨김) */
 function loadTestCounter(){
   const el = $('#homeCounter');
-  if(!el || isCrawler()) return;
+  if(!el || TRACK_OFF || isCrawler()) return;
   try{
     fetch(SB_EVENTS + '?select=id&event_type=eq.test_complete&limit=1', {
       headers: sbHeaders({ 'Prefer': 'count=exact', 'Range-Unit': 'items', 'Range': '0-0' })
@@ -2890,6 +3094,7 @@ function renderBreeds(opts){
 
 function selectBreed(id, opts){
   opts = opts || {};
+  const changed = S.breed[S.species] !== id;
   S.breed[S.species] = id;
   $$('#breedCarousel .breed-card').forEach(function(c){
     c.setAttribute('aria-selected', c.dataset.breed === id ? 'true' : 'false');
@@ -2898,6 +3103,7 @@ function selectBreed(id, opts){
   updateBreedPicked();
   updateCarArrows();
   if(opts.scroll !== false) centerBreedCard(id, opts.smooth !== false);
+  if(changed) trackBreedSelect(S.species, id);
 }
 
 function stepBreed(dir){
@@ -2996,15 +3202,18 @@ function currentName(){
   return v || sp.defaultName;
 }
 
-function startQuiz(){
+function startQuiz(opts){
+  opts = opts || {};
   clearPhoto();
   const sp = SPECIES[S.species];
   S.items = pickQuizItems(sp);
   S.answers = new Array(S.items.length).fill(undefined);
   S.qIndex = 0;
   S.busy = false;
+  TEST_FLOW.sent = {};
   showScreen('quiz');
   renderQuestion(1);
+  if(!opts.retry) trackEvent('test_start', 'pet=' + S.species);
 }
 
 function codeTiles(code){
@@ -3063,6 +3272,7 @@ function pickOption(idx){
   const it = S.items[i];
   // 화면에 보인 순서 기준 idx → 원래 보기 기준(0=q.a, 1=q.b)으로 저장
   S.answers[i] = it.flip ? 1 - idx : idx;
+  trackTestProgress(i + 1, S.items.length);
   const btns = $$('#qOpts .opt');
   btns.forEach(function(b){ b.classList.remove('picked'); });
   btns[idx].classList.add('picked');
@@ -3412,12 +3622,13 @@ function fallbackCopyText(text, done, sourceEl, failMsg){
   if(sourceEl) selectElText(sourceEl);
   toast(failMsg || '길게 눌러 복사해 주세요');
 }
-function copyTipAccount(sourceId, btnId){
+function copyTipAccount(sourceId, btnId, src){
   const el = $('#' + (sourceId || 'tipAccountNumber'));
   const btn = $('#' + (btnId || 'tipCopyBtn'));
   if(!el) return;
   const text = el.textContent.trim();
   const done = function(){
+    trackEvent('donate_copy', 'src=' + (src || (sourceId ? 'modal' : 'card')));
     if(btn){
       btn.classList.add('is-copied');
       btn.textContent = '복사됨';
@@ -3458,7 +3669,11 @@ function legacyCopyText(text){
   return copied;
 }
 function copyShareText(full){
-  const done = function(){ toast('공유 링크와 문구를 복사했어요!'); };
+  const done = function(){
+    toast('공유 링크와 문구를 복사했어요!');
+    const r = S.result;
+    trackEvent('share_copy', r ? (r.species + ':' + r.code) : '');
+  };
   const failed = function(){
     const box = $('#shareFallbackText');
     if(box) box.value = full;
@@ -3903,11 +4118,13 @@ function initEvents(){
     btn.addEventListener('click', function(){
       const spId = btn.dataset.sp;
       if(spId === S.species) return;
+      const prevSp = S.species;
       // 이전 모드의 기본 이름이 그대로 적혀 있으면 비운다
       const ni = $('#nameInput');
       if(ni && ni.value.trim() === SPECIES[S.species].defaultName) ni.value = '';
       S.species = spId;
       renderHome();
+      trackEvent('pet_switch', 'pet=' + spId + '|from=' + prevSp);
     });
   });
 
@@ -3971,7 +4188,10 @@ function initEvents(){
 
   // 결과
   $('#resultHome').addEventListener('click', function(){ goHome(); });
-  $('#retryBtn').addEventListener('click', function(){ startQuiz(); });
+  $('#retryBtn').addEventListener('click', function(){
+    trackEvent('test_restart', 'pet=' + S.species + (S.result ? ('|from=' + S.result.code) : ''));
+    startQuiz({ retry: true });
+  });
   $('#galleryBtnResult').addEventListener('click', function(){ if(S.result) openGallery(S.result.species); });
   $('#saveBtn').addEventListener('click', function(){ saveToHistory(); });
   $('#storyBtn').addEventListener('click', function(){ openStory(); });
@@ -3993,9 +4213,18 @@ function initEvents(){
   });
   $('#fbBody').addEventListener('input', function(){ if($('#fbNote').textContent) fbNote(''); });
   $('#fbSend').addEventListener('click', function(){ sendFeedback(); });
-  $('#tipCopyBtn').addEventListener('click', function(){ copyTipAccount(); });
-  $('#tipHeaderBtn').addEventListener('click', function(){ openModal('tip'); });
-  $('#tipModalCopyBtn').addEventListener('click', function(){ copyTipAccount('tipModalAccountNumber', 'tipModalCopyBtn'); });
+  $('#tipCopyBtn').addEventListener('click', function(){ copyTipAccount('tipAccountNumber', 'tipCopyBtn', 'card'); });
+  $('#tipHeaderBtn').addEventListener('click', function(){
+    trackEvent('donate_open', 'src=header|sc=' + (S.screen || 'home'));
+    openModal('tip');
+  });
+  $('#tipModalCopyBtn').addEventListener('click', function(){ copyTipAccount('tipModalAccountNumber', 'tipModalCopyBtn', 'modal'); });
+  // 문의 메일 클릭
+  document.addEventListener('click', function(e){
+    const a = (e.target && e.target.closest) ? e.target.closest('a[href^="mailto:"]') : null;
+    if(!a) return;
+    trackEvent('contact_click', 'src=mail|sc=' + (S.screen || 'home'));
+  });
   $('#matchBox').addEventListener('click', function(e){
     const btn = e.target.closest('[data-open-type]');
     if(!btn || !S.result) return;
