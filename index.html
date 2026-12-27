@@ -276,7 +276,6 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .feed-grid:empty{display:none}
 .feed-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-width:0;min-height:44px;padding:10px 8px 11px;border-radius:24px;background:linear-gradient(165deg,var(--f-bg,#FFE4D6),var(--f-bg2,#FFC9AE));border:1.5px solid rgba(255,255,255,.78);box-shadow:0 8px 18px rgba(186,150,120,.12);text-align:center;overflow:hidden;transition:transform .12s}
-.feed-card:active{transform:scale(.97)}
 .feed-card::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.32);top:-44px;right:-36px;pointer-events:none}
 .feed-art{position:relative;width:min(100%,92px);display:block;pointer-events:none}
 .feed-art svg{width:100%;height:auto;display:block}
@@ -288,6 +287,27 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .feed-breed{font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feed-nick{position:relative;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.35;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .feed-time{position:relative;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.2}
+/* ---------- 친구들 결과 — 인스타형 액션 바 (♡ 좋아요 · 댓글 · ↗ 공유) ---------- */
+.feed-open{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-width:0;flex:1;color:inherit;text-align:center;border-radius:18px;transition:transform .12s}
+.feed-open:active{transform:scale(.97)}
+.feed-bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;width:100%;margin-top:6px;padding-top:2px;border-top:1px solid rgba(255,255,255,.62)}
+.fb-act{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 4px;border-radius:14px;color:var(--ink-2);transition:transform .12s,color .15s}
+.fb-act svg{width:19px;height:19px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fb-act .fb-n{font-size:11px;font-weight:800;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fb-act:active{transform:scale(.88)}
+.fb-like[aria-pressed="true"]{color:#FF4C6A}
+.fb-like[aria-pressed="true"] svg{fill:#FF4C6A;stroke:#FF4C6A}
+.fb-like[aria-pressed="true"] .fb-n{color:#D92E4F}
+.fb-like.pop svg{animation:fbHeartPop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fbHeartPop{0%{transform:scale(.72)}40%{transform:scale(1.34)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.feed-flag{position:absolute;top:0;right:0;z-index:2;width:44px;height:44px;border-radius:50%;background:transparent;display:grid;place-items:center;font-size:13px;line-height:1;color:#A83422}
+.feed-flag::before{content:"";position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(120,80,60,.12)}
+.feed-flag span{position:relative;z-index:1}
+.feed-flag:active{transform:scale(.9)}
+.fd-bar{margin:2px auto 0;padding-top:4px;border-top:1px solid var(--line);max-width:280px;width:100%}
+.fd-bar .fb-act{min-width:66px;padding:0 10px;gap:5px}
+.fd-bar .fb-act svg{width:22px;height:22px}
+.fd-bar .fb-act .fb-n{font-size:12.5px}
 #friendModal{align-items:center;padding:18px}
 .friend-sheet{max-width:400px;border-radius:28px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 22px 54px rgba(74,57,51,.26);opacity:0;transform:translateY(16px) scale(.97);transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s}
 #friendModal.open .friend-sheet{opacity:1;transform:none}
@@ -297,7 +317,7 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .fd-art svg{width:100%;height:auto;display:block}
 .fd-art-photo{width:150px;max-width:52%}
 .fd-photo-img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:5px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(120,80,60,.2);display:block;background:#fff;pointer-events:none}
-.fd-report{justify-self:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FFF0EE;border:1.5px solid #FFD3CC;color:#A83422;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.fd-report{justify-self:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}
 .fd-report:active{transform:scale(.96)}
 .fd-name{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.25;color:var(--ink);margin-top:6px;word-break:keep-all;padding:0 36px}
 .fd-sub{font-size:13px;font-weight:700;color:var(--muted);margin-top:3px;word-break:keep-all}
@@ -537,6 +557,51 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
 .fb-note.ok{color:#1D7443}
 .share-fallback-text{min-height:96px;font-size:14px;user-select:text;-webkit-user-select:text}
 
+/* ---------- 친구들 결과 — 댓글 바텀시트 ---------- */
+#commentModal{align-items:flex-end;padding:0}
+.cm-sheet{max-width:480px;width:100%;max-height:86vh;max-height:86dvh;border-radius:28px 28px 0 0;background:#fff;border:1.5px solid var(--line);border-bottom:0;box-shadow:0 -14px 44px rgba(74,57,51,.2)}
+.cm-head{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:58px;padding-top:8px;border-bottom:1px solid var(--line)}
+.cm-grab{position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:99px;background:var(--line-2)}
+.cm-title{font-family:var(--font-display);font-weight:400;font-size:18px;line-height:1;color:var(--ink);display:flex;align-items:center;gap:5px}
+.cm-count{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--muted)}
+.cm-close{position:absolute;right:10px;top:13px;width:36px;height:36px;font-size:18px;border-color:transparent;background:transparent}
+.cm-ctx{flex:none;display:flex;align-items:center;gap:9px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);min-width:0}
+.cm-ctx-ava{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,var(--b-bg,#FFE4D6),var(--b-bg2,#FFC9AE))}
+.cm-ctx-ava svg{width:30px;height:28px;display:block}
+.cm-ctx-txt{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.cm-ctx-name{font-family:var(--font-display);font-weight:400;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-ctx-sub{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-list{flex:1 1 auto;min-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 16px 8px;display:flex;flex-direction:column}
+.cm-empty{margin:auto;padding:26px 8px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55;word-break:keep-all}
+.cm-item{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid #F7EFE7}
+.cm-item:last-child{border-bottom:0}
+.cm-ava{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:14px;color:#fff;line-height:1;box-shadow:inset 0 -2px 4px rgba(0,0,0,.08);margin-top:1px}
+.cm-main{flex:1;min-width:0}
+.cm-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.cm-nick{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.cm-time{font-size:11px;font-weight:600;color:var(--muted);flex:none}
+.cm-text{margin-top:2px;font-size:14px;line-height:1.45;color:var(--ink);word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+.cm-item.pending .cm-text,.cm-item.pending .cm-ava{opacity:.55}
+.cm-act{flex:none;align-self:center;min-width:32px;min-height:44px;padding:0 4px;display:grid;place-items:center;font-size:11px;line-height:1;border-radius:12px;opacity:.72}
+.cm-act:active{transform:scale(.9)}
+.cm-confirm{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.cm-confirm-tx{font-size:11.5px;font-weight:700;color:#A83422}
+.cm-confirm-btn{min-height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;background:#FFF0EE;border:1px solid #FFD3CC;color:#A83422}
+.cm-confirm-btn.cancel{background:#fff;border-color:var(--line-2);color:var(--muted)}
+.cm-form{flex:none;display:grid;gap:6px;padding:10px 14px calc(12px + var(--safe-b));border-top:1px solid var(--line);background:#fff}
+.cm-form-top{display:flex;align-items:center;gap:8px}
+.cm-nick-in{flex:1;min-width:0;height:36px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink)}
+.cm-nick-in::placeholder,.cm-in::placeholder{color:#A8968A}
+.cm-left{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.cm-left.over{color:#C0392B}
+.cm-row{display:flex;align-items:center;gap:6px}
+.cm-in{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--bg);font-size:14.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.cm-in:focus{outline:none;border-color:var(--accent);background:#fff}
+.cm-send{flex:none;height:44px;padding:0 16px;border-radius:999px;background:var(--btn-grad);color:var(--btn-ink);font-family:var(--font-display);font-size:14.5px;white-space:nowrap;transition:opacity .15s,transform .12s}
+.cm-send:disabled{opacity:.42}
+.cm-send:active:not(:disabled){transform:scale(.96)}
+.cm-note{font-size:12px;font-weight:700;color:#B4452B;text-align:center;line-height:1.4;word-break:keep-all}
+.cm-note:empty{display:none}
 /* ---------- wide ---------- */
 @media (min-width:920px){
   .app{padding-left:36px;padding-right:36px}
@@ -884,6 +949,31 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
   <div class="modal-backdrop" data-close="friend"></div>
   <div class="sheet friend-sheet">
     <div class="friend-body" id="friendBody"></div>
+  </div>
+</div>
+
+<!-- ================= COMMENT SHEET (친구들 결과 댓글) ================= -->
+<div class="modal" id="commentModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal-backdrop" data-close="comment"></div>
+  <div class="sheet cm-sheet">
+    <div class="cm-head">
+      <span class="cm-grab" aria-hidden="true"></span>
+      <h2 class="cm-title" id="cmTitle">댓글 <span class="cm-count" id="cmCount">0</span></h2>
+      <button class="icon-btn cm-close" type="button" data-close="comment" aria-label="닫기">×</button>
+    </div>
+    <div class="cm-ctx" id="cmCtx"></div>
+    <div class="cm-list" id="cmList"></div>
+    <form class="cm-form" id="cmForm" novalidate>
+      <div class="cm-form-top">
+        <input class="cm-nick-in" id="cmNick" type="text" maxlength="10" placeholder="닉네임 (선택 · 비우면 익명 집사)" autocomplete="off" aria-label="댓글 닉네임">
+        <span class="cm-left" id="cmLeft">0/80</span>
+      </div>
+      <div class="cm-row">
+        <input class="cm-in" id="cmInput" type="text" maxlength="160" placeholder="댓글 달기…" enterkeyhint="send" autocomplete="off" aria-label="댓글 입력">
+        <button class="cm-send" id="cmSend" type="submit" disabled>게시</button>
+      </div>
+      <p class="cm-note" id="cmNote" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div>
 
@@ -1999,6 +2089,7 @@ function josa(word, withBatchim, withoutBatchim){
    테이블: meongnyang_events (공모집의 gongmozip_events 와는 분리)
    이벤트: page_view(유입·환경 확장) · test_start · breed_select · test_progress · test_restart · pet_switch · dwell
            test_complete · share_click · share_copy · story_save · photo_share · photo_report
+           feed_like · feed_unlike · feed_comment · feed_comment_report · feed_share
            feedback_send · donate_open · donate_copy · contact_click
    개인정보(IP·이름·정확한 위치·기기 지문)는 절대 수집하지 않는다 — 익명 랜덤 v 8자와 UA를 짧은 라벨로만 분류.
    테스트/봇 오염 차단: file:// · localhost/127.0.0.1 · navigator.webdriver · URL ?notrack=1 · 크롤러 UA
@@ -2375,7 +2466,7 @@ function feedRelativeTime(iso){
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
   }catch(e){ return ''; }
 }
-const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all', photoMap: {}, reported: {}, failedPhotos: {}, modalIdx: -1 };
+const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all', photoMap: {}, reported: {}, failedPhotos: {}, modalIdx: -1, likeMap: {}, myLikes: {}, likeBusy: {}, comments: {}, hiddenComments: {}, commentFid: null, confirmReportCid: '', cmSending: false };
 const FEED_SB_PATH = '?select=id,created_at,target&event_type=eq.test_complete&order=id.desc&limit=30';
 const FEED_SHARE_SB_PATH = '?select=id,target&event_type=eq.photo_share&order=id.desc&limit=200';
 const FEED_REPORT_SB_PATH = '?select=id,target&event_type=eq.photo_report&order=id.desc&limit=300';
@@ -2498,13 +2589,17 @@ function renderFeed(){
     const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
     const idx = FEED_STATE.items.indexOf(f);
     const showPhoto = feedPhotoVisible(f);
-    return '<button class="feed-card" type="button" data-fidx="' + idx + '"' + (showPhoto ? ' data-photo="' + escAttr(f.photo) + '"' : '') + ' aria-label="' + escAttr(f.name + ' ' + b.name + ' ' + f.code + ' ' + t.nick + ' 결과 자세히 보기') + '" style="--f-bg:' + b.bg + ';--f-bg2:' + b.bg2 + '">'
-      + feedArtHTML(f)
-      + '<span class="feed-name">' + esc(f.name) + '</span>'
-      + '<span class="feed-meta"><b class="feed-code">' + esc(f.code) + '</b><span class="feed-breed">' + esc(b.name) + '</span></span>'
-      + '<span class="feed-nick">' + esc(t.nick) + '</span>'
-      + '<span class="feed-time">' + esc(feedRelativeTime(f.createdAt)) + '</span>'
-      + '</button>';
+    return '<article class="feed-card" data-fidx="' + idx + '" data-fid="' + escAttr(String(f.id)) + '"' + (showPhoto ? ' data-photo="' + escAttr(f.photo) + '"' : '') + ' style="--f-bg:' + b.bg + ';--f-bg2:' + b.bg2 + '">'
+      + (showPhoto ? '<button class="feed-flag" type="button" data-report-photo="' + escAttr(f.photo) + '" aria-label="사진 신고"><span aria-hidden="true">🚨</span></button>' : '')
+      + '<button class="feed-open" type="button" aria-label="' + escAttr(f.name + ' ' + b.name + ' ' + f.code + ' ' + t.nick + ' 결과 자세히 보기') + '">'
+        + feedArtHTML(f)
+        + '<span class="feed-name">' + esc(f.name) + '</span>'
+        + '<span class="feed-meta"><b class="feed-code">' + esc(f.code) + '</b><span class="feed-breed">' + esc(b.name) + '</span></span>'
+        + '<span class="feed-nick">' + esc(t.nick) + '</span>'
+        + '<span class="feed-time">' + esc(feedRelativeTime(f.createdAt)) + '</span>'
+      + '</button>'
+      + feedBarHTML(f)
+      + '</article>';
   }).join('');
   bindFeedPhotos(grid);
 }
@@ -2528,7 +2623,7 @@ function loadFeed(force){
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(rows){
         if(seq !== FEED_STATE.seq) return;
-        const extras = [FEED_SHARE_SB_PATH, FEED_REPORT_SB_PATH].map(function(q){
+        const extras = [FEED_SHARE_SB_PATH, FEED_REPORT_SB_PATH, FEED_INTERACT_SB_PATH].map(function(q){
           return fetch(SB_EVENTS + q, { headers: sbHeaders() })
             .then(function(r){ return r.ok ? r.json() : []; })
             .catch(function(){ return []; });
@@ -2553,6 +2648,10 @@ function loadFeed(force){
           Object.keys(FEED_STATE.reported).forEach(function(k){ reported[k] = true; });
           FEED_STATE.photoMap = photoMap;
           FEED_STATE.reported = reported;
+          const inter = buildFeedInteractions(Array.isArray(res[2]) ? res[2] : [], FEED_STATE.hiddenComments);
+          FEED_STATE.likeMap = inter.likeMap;
+          FEED_STATE.comments = inter.comments;
+          FEED_STATE.hiddenComments = inter.hidden;
           const list = [];
           (Array.isArray(rows) ? rows : []).forEach(function(row){
             const f = parseFeedRow(row);
@@ -2589,6 +2688,418 @@ function loadFeed(force){
     renderFeed();
   }
 }
+/* ============================================================================
+   친구들 결과 — 인스타형 상호작용 (♡ 좋아요 · 💬 댓글 · ↗ 공유 · 댓글 신고)
+   · 새 테이블 없이 기존 meongnyang_events 에 이벤트로 저장한다(anon INSERT 만 허용 · 삭제 불필요)
+       feed_like / feed_unlike  target: <결과id>|v=<방문자>|d=<기기>
+       feed_comment             target: <결과id>|v=..|d=..|c=<댓글id>|n=<닉네임>|t=<내용>
+       feed_comment_report      target: <결과id>|v=..|d=..|c=<댓글id>
+       feed_share               target: <결과id>|v=..|d=..|m=<sys|copy|fallback>
+   · 좋아요 토글은 localStorage(중복 방지) + 서버 최신 상태(v 별 마지막 like/unlike)로 계산
+   · 댓글은 최대 80자 · 닉네임 선택(기본 '익명 집사') · 기존 금칙어/광고/연락처 필터 재사용
+   · 모든 렌더링은 esc() 로만 (XSS 0), 댓글 신고 1건이면 모두에게 즉시 가림
+   ============================================================================ */
+const FEED_LIKE_LS_KEY = 'nyangbti_feed_likes';
+const FEED_CM_NICK_KEY = 'nyangbti_cm_nick';
+const FEED_CM_LAST_KEY = 'nyangbti_cm_last';
+const FEED_CM_MAX = 80;
+const FEED_CM_NICK_MAX = 10;
+const FEED_CM_COOLDOWN_MS = 8000;
+const FEED_CM_DEFAULT_NICK = '익명 집사';
+const FEED_CM_ID_RE = /^[a-z0-9]{6,12}$/;
+const FEED_INTERACT_SB_PATH = '?select=id,created_at,target&event_type=in.(feed_like,feed_unlike,feed_comment,feed_comment_report)&order=id.desc&limit=1000';
+const FB_ICO = {
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4c-.3 0-.6-.1-.8-.3C6.5 16 3.4 13 3.4 9.3 3.4 6.4 5.6 4.2 8.4 4.2c1.5 0 2.8.7 3.6 1.8.8-1.1 2.1-1.8 3.6-1.8 2.8 0 5 2.2 5 5.1 0 3.7-3.1 6.7-7.8 10.8-.2.2-.5.3-.8.3Z"/></svg>',
+  comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c-4.9 0-8.8 3.5-8.8 7.9 0 2.5 1.3 4.7 3.3 6.1-.1 1.3-.6 2.5-1.4 3.4 1.8 0 3.5-.6 4.7-1.6.7.2 1.4.2 2.2.2 4.9 0 8.8-3.5 8.8-7.9S16.9 3.6 12 3.6Z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 3.9 3.7 10.5c-.7.3-.7 1.3 0 1.5l6.7 2.3 2.3 6.7c.2.7 1.2.7 1.5 0l6.6-16.9c.3-.7-.5-1.5-1.2-1.2Z"/><path d="m10.4 14.3 4.8-4.9"/></svg>'
+};
+const CM_AVA_COLORS = ['#FF9F86','#FFC46B','#7FD1B9','#8FB8FF','#B9A2FF','#FF8FB1','#6BC7E8','#C2B36B'];
+
+function loadMyFeedLikes(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(FEED_LIKE_LS_KEY) || '{}');
+    FEED_STATE.myLikes = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  }catch(e){ FEED_STATE.myLikes = {}; }
+}
+function saveMyFeedLikes(){
+  try{ localStorage.setItem(FEED_LIKE_LS_KEY, JSON.stringify(FEED_STATE.myLikes || {})); }catch(e){}
+}
+function trackEventP(type, base, tail){
+  /* trackEvent 와 같은 포맷이지만 성공 여부를 돌려준다. 추적이 꺼진 환경(로컬·크롤러)에서는 전송 없이 성공 처리 */
+  return new Promise(function(resolve){
+    if(!type){ resolve(false); return; }
+    if(TRACK_OFF || isCrawler()){ resolve(true); return; }
+    try{
+      const headers = sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
+      fetch(SB_EVENTS, {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({ event_type: String(type), target: encodeEventTarget(type, base, tail) }),
+        keepalive: true
+      }).then(function(r){ resolve(!!r.ok); }, function(){ resolve(false); });
+    }catch(e){ resolve(false); }
+  });
+}
+function decodeCommentField(raw){
+  try{ return decodeURIComponent(String(raw || '')); }catch(e){ return ''; }
+}
+function sanitizeCommentText(raw){
+  let s = String(raw == null ? '' : raw);
+  s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  const cp = Array.from(s);
+  if(cp.length > FEED_CM_MAX) s = cp.slice(0, FEED_CM_MAX).join('').trim();
+  return s;
+}
+function sanitizeCommentNick(raw){
+  let s = String(raw == null ? '' : raw);
+  s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  const cp = Array.from(s);
+  if(cp.length > FEED_CM_NICK_MAX) s = cp.slice(0, FEED_CM_NICK_MAX).join('').trim();
+  if(!s) return '';
+  if(feedNameBlocked(s)) return null;
+  return s;
+}
+function feedCommentBlocked(text){
+  if(!text) return true;
+  if(feedNameBlocked(text)) return true;
+  if(/(.)\1{9,}/.test(text)) return true;
+  return false;
+}
+function parseFeedInteractRow(row){
+  if(!row) return null;
+  const type = String(row.event_type || '');
+  if(type !== 'feed_like' && type !== 'feed_unlike' && type !== 'feed_comment' && type !== 'feed_comment_report') return null;
+  const parts = String(row.target || '').split('|');
+  const fid = parts[0] || '';
+  if(!/^\d{1,12}$/.test(fid)) return null;
+  const kv = {};
+  for(let i = 1; i < parts.length; i++){
+    const p = parts[i], eq = p.indexOf('=');
+    if(eq > 0) kv[p.slice(0, eq)] = p.slice(eq + 1);
+  }
+  return { id: row.id, type: type, fid: fid, v: kv.v || '', cid: kv.c || '', nick: kv.n || '', text: kv.t || '', createdAt: row.created_at || '' };
+}
+function buildFeedInteractions(rows, localHidden){
+  const likeMap = {}, comments = {}, hidden = {};
+  if(localHidden){ Object.keys(localHidden).forEach(function(cid){ hidden[cid] = true; }); }
+  const list = Array.isArray(rows) ? rows.slice().reverse() : [];   // id desc 로 받아 시간순(오래된 → 최신)으로 처리
+  list.forEach(function(row){
+    const it = parseFeedInteractRow(row);
+    if(!it) return;
+    if(it.type === 'feed_like' || it.type === 'feed_unlike'){
+      if(!it.v) return;
+      const m = likeMap[it.fid] || (likeMap[it.fid] = {});
+      m[it.v] = it.type === 'feed_like';
+    } else if(it.type === 'feed_comment'){
+      if(!FEED_CM_ID_RE.test(it.cid)) return;
+      const text = sanitizeCommentText(decodeCommentField(it.text));
+      if(!text || feedCommentBlocked(text)) return;
+      let nick = sanitizeCommentNick(decodeCommentField(it.nick));
+      if(!nick) nick = FEED_CM_DEFAULT_NICK;
+      const arr = comments[it.fid] || (comments[it.fid] = []);
+      if(arr.some(function(c){ return c.cid === it.cid; })) return;
+      arr.push({ cid: it.cid, fid: it.fid, nick: nick, text: text, createdAt: it.createdAt, visitor: it.v, pending: false });
+    } else if(it.type === 'feed_comment_report'){
+      if(FEED_CM_ID_RE.test(it.cid)) hidden[it.cid] = true;
+    }
+  });
+  Object.keys(comments).forEach(function(fid){
+    comments[fid] = comments[fid].filter(function(c){ return !hidden[c.cid]; });
+    comments[fid].sort(function(a, b){ return (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0); });
+  });
+  return { likeMap: likeMap, comments: comments, hidden: hidden };
+}
+function feedItemByFid(fid){
+  const key = String(fid);
+  for(let i = 0; i < FEED_STATE.items.length; i++){ if(String(FEED_STATE.items[i].id) === key) return FEED_STATE.items[i]; }
+  return null;
+}
+function feedLikeCount(fid){
+  const key = String(fid);
+  const m = FEED_STATE.likeMap[key] || {};
+  let n = 0;
+  Object.keys(m).forEach(function(v){ if(m[v]) n++; });
+  const me = visitorId(), mine = !!FEED_STATE.myLikes[key];
+  if(mine && m[me] !== true) n++;
+  else if(!mine && m[me] === true) n--;
+  return Math.max(0, n);
+}
+function feedCommentList(fid){
+  const key = String(fid);
+  return (FEED_STATE.comments[key] || []).filter(function(c){ return !FEED_STATE.hiddenComments[c.cid]; });
+}
+function feedCommentCount(fid){ return feedCommentList(fid).length; }
+function feedBarHTML(f, extraCls){
+  const key = String(f.id);
+  const liked = !!FEED_STATE.myLikes[key];
+  const lc = feedLikeCount(key), cc = feedCommentCount(key);
+  return '<div class="feed-bar' + (extraCls ? ' ' + extraCls : '') + '" role="group" aria-label="좋아요·댓글·공유">'
+    + '<button class="fb-act fb-like" type="button" data-like-fid="' + escAttr(key) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="' + escAttr((liked ? '좋아요 취소 ' : '좋아요 ') + lc + '개') + '">' + FB_ICO.heart + '<span class="fb-n" aria-hidden="true">' + lc + '</span></button>'
+    + '<button class="fb-act fb-comment" type="button" data-comment-fid="' + escAttr(key) + '" aria-label="' + escAttr('댓글 ' + cc + '개 보기') + '">' + FB_ICO.comment + '<span class="fb-n" aria-hidden="true">' + cc + '</span></button>'
+    + '<button class="fb-act fb-share" type="button" data-share-fid="' + escAttr(key) + '" aria-label="공유">' + FB_ICO.share + '</button>'
+    + '</div>';
+}
+function syncFeedActions(fid){
+  const key = String(fid);
+  const liked = !!FEED_STATE.myLikes[key];
+  const lc = feedLikeCount(key), cc = feedCommentCount(key);
+  $$('[data-like-fid]').forEach(function(b){
+    if(b.dataset.likeFid !== key) return;
+    b.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    b.setAttribute('aria-label', (liked ? '좋아요 취소 ' : '좋아요 ') + lc + '개');
+    const n = b.querySelector('.fb-n'); if(n) n.textContent = String(lc);
+  });
+  $$('[data-comment-fid]').forEach(function(b){
+    if(b.dataset.commentFid !== key) return;
+    b.setAttribute('aria-label', '댓글 ' + cc + '개 보기');
+    const n = b.querySelector('.fb-n'); if(n) n.textContent = String(cc);
+  });
+}
+function pulseFeedLike(fid){
+  const key = String(fid);
+  $$('[data-like-fid]').forEach(function(b){
+    if(b.dataset.likeFid !== key) return;
+    b.classList.remove('pop');
+    void b.offsetWidth;
+    b.classList.add('pop');
+    setTimeout(function(){ b.classList.remove('pop'); }, 520);
+  });
+}
+function toggleFeedLike(fid){
+  const key = String(fid);
+  if(!key || FEED_STATE.likeBusy[key]) return;
+  const was = !!FEED_STATE.myLikes[key];
+  const next = !was;
+  const me = visitorId();
+  FEED_STATE.likeBusy[key] = true;
+  const m = FEED_STATE.likeMap[key] || (FEED_STATE.likeMap[key] = {});
+  const prevServer = m[me];
+  if(next) FEED_STATE.myLikes[key] = 1; else delete FEED_STATE.myLikes[key];
+  m[me] = next;
+  saveMyFeedLikes();
+  syncFeedActions(key);
+  if(next) pulseFeedLike(key);
+  trackEventP(next ? 'feed_like' : 'feed_unlike', key).then(function(ok){
+    delete FEED_STATE.likeBusy[key];
+    if(ok) return;
+    if(prevServer === undefined) delete m[me]; else m[me] = prevServer;
+    if(was) FEED_STATE.myLikes[key] = 1; else delete FEED_STATE.myLikes[key];
+    saveMyFeedLikes();
+    syncFeedActions(key);
+    toast('좋아요를 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+  });
+}
+function feedSharePayload(f){
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  const cleanBreed = String(b.name || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  const text = '‘' + f.name + (cleanBreed ? ' (' + cleanBreed + ')' : '') + '’' + josa(f.name, '은', '는') + ' ' + f.code + ' (' + t.nick + ') 나왔대! 🐾 너네 아이는 뭐 나올까?';
+  return { title: '멍냥BTI — 우리 아이 성격 & 장난감 취향 테스트', text: text, url: SHARE_URL };
+}
+function shareFeedItem(fid){
+  const f = feedItemByFid(fid);
+  if(!f) return;
+  const p = feedSharePayload(f);
+  const full = p.text + '\n' + p.url;
+  const mark = function(m){ trackEvent('feed_share', String(f.id), '|m=' + m); };
+  const copy = function(){
+    const done = function(){ toast('공유 링크와 문구를 복사했어요!'); mark('copy'); };
+    const failed = function(){
+      const box = $('#shareFallbackText');
+      if(box) box.value = full;
+      openModal('shareFallback');
+      setTimeout(function(){ try{ box.focus(); box.select(); }catch(e){} }, 80);
+      toast('공유 문구를 길게 눌러 복사해 주세요');
+      mark('fallback');
+    };
+    const tryLegacy = function(){ if(legacyCopyText(full)) done(); else failed(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(full).then(done, tryLegacy); return; }catch(e){}
+    }
+    tryLegacy();
+  };
+  if(typeof navigator !== 'undefined' && navigator && typeof navigator.share === 'function'){
+    let res;
+    try{ res = navigator.share({ title: p.title, text: p.text, url: p.url }); }
+    catch(err){ copy(); return; }
+    if(res && typeof res.then === 'function'){
+      res.then(function(){ mark('sys'); }, function(err){
+        if(err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 닫은 경우는 조용히
+        copy();
+      });
+      return;
+    }
+    return;
+  }
+  copy();
+}
+function reportFeedPhoto(fn){
+  if(!PHOTO_NAME_RE.test(fn)) return;
+  trackEvent('photo_report', fn);   // target: <파일명>|v=...|d=...
+  FEED_STATE.reported[fn] = true;
+  renderFeed();
+  if(!$('#friendModal').hidden && FEED_STATE.modalIdx >= 0) renderFriendModal(FEED_STATE.modalIdx);
+  toast('신고가 접수됐어요');
+}
+
+/* ---------- 댓글 바텀시트 ---------- */
+function commentAvatarStyle(nick){
+  const s = String(nick || '');
+  const ch = Array.from(s)[0] || '🐾';
+  let h = 0;
+  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return { ch: ch, bg: CM_AVA_COLORS[h % CM_AVA_COLORS.length] };
+}
+function commentNote(msg){
+  const el = $('#cmNote');
+  if(el) el.textContent = msg || '';
+}
+function updateCommentLeft(){
+  const inp = $('#cmInput'), left = $('#cmLeft');
+  if(!inp || !left) return;
+  const n = Array.from(String(inp.value || '')).length;
+  left.textContent = n + '/' + FEED_CM_MAX;
+  left.classList.toggle('over', n > FEED_CM_MAX);
+}
+function updateCommentSend(){
+  const inp = $('#cmInput'), btn = $('#cmSend');
+  if(!inp || !btn) return;
+  const hasText = sanitizeCommentText(inp.value).length > 0;
+  btn.disabled = !hasText || !!FEED_STATE.cmSending;
+}
+function renderCommentSheet(){
+  const key = FEED_STATE.commentFid;
+  const f = feedItemByFid(key);
+  const ctx = $('#cmCtx'), list = $('#cmList'), cnt = $('#cmCount');
+  if(!f || !ctx || !list) return;
+  const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
+  ctx.innerHTML = '<span class="cm-ctx-ava" aria-hidden="true" style="--b-bg:' + b.bg + ';--b-bg2:' + b.bg2 + '">' + animalSVG(sp.id, t, b, '', true) + '</span>'
+    + '<span class="cm-ctx-txt"><b class="cm-ctx-name">' + esc(f.name) + '</b><span class="cm-ctx-sub">' + esc(f.code + ' ' + t.nick + ' · ' + b.name) + '</span></span>';
+  const items = feedCommentList(key);
+  if(cnt) cnt.textContent = String(items.length);
+  if(!items.length){
+    list.innerHTML = '<p class="cm-empty">아직 댓글이 없어요.<br>첫 댓글을 남겨 보세요 🐾</p>';
+    return;
+  }
+  list.innerHTML = items.map(function(c){
+    const av = commentAvatarStyle(c.nick);
+    return '<div class="cm-item' + (c.pending ? ' pending' : '') + '" data-cid="' + escAttr(c.cid) + '">'
+      + '<span class="cm-ava" aria-hidden="true" style="background:' + av.bg + '">' + esc(av.ch) + '</span>'
+      + '<div class="cm-main">'
+        + '<div class="cm-meta"><b class="cm-nick">' + esc(c.nick) + '</b><span class="cm-time">' + esc(c.pending ? '올리는 중…' : feedRelativeTime(c.createdAt)) + '</span></div>'
+        + '<p class="cm-text">' + esc(c.text) + '</p>'
+        + (FEED_STATE.confirmReportCid === c.cid
+          ? '<div class="cm-confirm"><span class="cm-confirm-tx">이 댓글을 신고할까요?</span><button class="cm-confirm-btn" type="button" data-report-comment="' + escAttr(c.cid) + '">신고</button><button class="cm-confirm-btn cancel" type="button" data-cancel-report="' + escAttr(c.cid) + '">취소</button></div>'
+          : '')
+      + '</div>'
+      + (c.pending ? '' : '<button class="cm-act" type="button" data-ask-report="' + escAttr(c.cid) + '" aria-label="댓글 신고"><span aria-hidden="true">🚨</span></button>')
+      + '</div>';
+  }).join('');
+}
+function openCommentSheet(fid){
+  const key = String(fid);
+  const f = feedItemByFid(key);
+  if(!f) return;
+  FEED_STATE.commentFid = key;
+  FEED_STATE.confirmReportCid = '';
+  commentNote('');
+  const inp = $('#cmInput'); if(inp) inp.value = '';
+  const nick = $('#cmNick');
+  if(nick){
+    if(!nick.value){ try{ nick.value = localStorage.getItem(FEED_CM_NICK_KEY) || ''; }catch(e){} }
+  }
+  updateCommentLeft();
+  updateCommentSend();
+  renderCommentSheet();
+  openModal('comment');
+  const list = $('#cmList');
+  if(list) setTimeout(function(){ list.scrollTop = list.scrollHeight; }, 30);
+}
+function submitFeedComment(){
+  if(FEED_STATE.cmSending) return;
+  const key = FEED_STATE.commentFid;
+  const f = feedItemByFid(key);
+  if(!f) return;
+  const inp = $('#cmInput'), nickEl = $('#cmNick');
+  const text = sanitizeCommentText(inp ? inp.value : '');
+  commentNote('');
+  if(!text){ commentNote('댓글 내용을 적어 주세요'); try{ if(inp) inp.focus(); }catch(e){} return; }
+  if(feedCommentBlocked(text)){ commentNote('욕설·광고·연락처가 들어간 댓글은 올릴 수 없어요'); return; }
+  const nick = sanitizeCommentNick(nickEl ? nickEl.value : '');
+  if(nick === null){ commentNote('사용할 수 없는 닉네임이에요'); return; }
+  const finalNick = nick || FEED_CM_DEFAULT_NICK;
+  const now = Date.now();
+  let last = 0;
+  try{ last = Number(localStorage.getItem(FEED_CM_LAST_KEY) || 0) || 0; }catch(e){ last = 0; }
+  if(last && now - last < FEED_CM_COOLDOWN_MS){
+    commentNote('잠깐! ' + Math.ceil((FEED_CM_COOLDOWN_MS - (now - last)) / 1000) + '초 뒤에 또 남길 수 있어요');
+    return;
+  }
+  const cid = randomVisitorId();
+  const item = { cid: cid, fid: key, nick: finalNick, text: text, createdAt: new Date().toISOString(), visitor: visitorId(), pending: true };
+  const arr = FEED_STATE.comments[key] || (FEED_STATE.comments[key] = []);
+  arr.push(item);
+  FEED_STATE.cmSending = true;
+  if(inp){ inp.value = ''; }
+  if(nickEl){ nickEl.value = nick || ''; }
+  try{ localStorage.setItem(FEED_CM_LAST_KEY, String(now)); }catch(e){}
+  try{ localStorage.setItem(FEED_CM_NICK_KEY, nick || ''); }catch(e){}
+  updateCommentLeft(); updateCommentSend();
+  renderCommentSheet(); syncFeedActions(key);
+  const list = $('#cmList'); if(list) list.scrollTop = list.scrollHeight;
+  trackEventP('feed_comment', key, '|c=' + cid + '|n=' + encodeURIComponent(finalNick) + '|t=' + encodeURIComponent(text)).then(function(ok){
+    FEED_STATE.cmSending = false;
+    if(ok){
+      item.pending = false;
+      updateCommentSend();
+      if(FEED_STATE.commentFid === key) renderCommentSheet();
+      syncFeedActions(key);
+      return;
+    }
+    const i = arr.indexOf(item);
+    if(i >= 0) arr.splice(i, 1);
+    try{ localStorage.setItem(FEED_CM_LAST_KEY, String(last || 0)); }catch(e){}
+    if(FEED_STATE.commentFid === key){
+      renderCommentSheet();
+      if(inp && !inp.value){ inp.value = text; updateCommentLeft(); }
+      updateCommentSend();
+    }
+    commentNote('댓글을 올리지 못했어요. 잠시 후 다시 시도해 주세요');
+    syncFeedActions(key);
+  });
+}
+function askReportComment(cid){
+  if(!FEED_CM_ID_RE.test(String(cid || ''))) return;
+  FEED_STATE.confirmReportCid = String(cid);
+  renderCommentSheet();
+}
+function cancelReportComment(){
+  FEED_STATE.confirmReportCid = '';
+  renderCommentSheet();
+}
+function reportFeedComment(cid){
+  const key = FEED_STATE.commentFid;
+  if(!key || !FEED_CM_ID_RE.test(String(cid || ''))) return;
+  FEED_STATE.hiddenComments[cid] = true;
+  FEED_STATE.confirmReportCid = '';
+  const arr = FEED_STATE.comments[key] || [];
+  const i = arr.findIndex(function(c){ return c.cid === cid; });
+  if(i >= 0) arr.splice(i, 1);
+  trackEvent('feed_comment_report', key, '|c=' + cid);
+  renderCommentSheet();
+  syncFeedActions(key);
+  toast('신고가 접수됐어요');
+}
+function handleFeedAction(e){
+  const like = e.target.closest('[data-like-fid]');
+  if(like){ toggleFeedLike(like.dataset.likeFid); return true; }
+  const cm = e.target.closest('[data-comment-fid]');
+  if(cm){ openCommentSheet(cm.dataset.commentFid); return true; }
+  const sh = e.target.closest('[data-share-fid]');
+  if(sh){ shareFeedItem(sh.dataset.shareFid); return true; }
+  return false;
+}
+
 function setHomeTab(tab, opts){
   opts = opts || {};
   const isFriends = tab === 'friends';
@@ -2645,6 +3156,7 @@ function renderFriendModal(idx){
     + '<p class="fd-nick">' + esc(t.nick) + '</p>'
     + '<p class="fd-tag">' + esc(t.tag) + '</p>'
     + '</div>'
+    + feedBarHTML(f, 'fd-bar')
     + (showPhoto ? '<button class="fd-report" type="button" data-report-photo="' + escAttr(f.photo) + '">🚨 사진 신고</button>' : '')
     + '<div class="fd-card"><h3>자주 하는 행동</h3><ul class="fd-list">' + t.traits.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
     + '<div class="fd-card"><h3>궁합 ' + esc(sp.child) + '</h3><div class="fd-match">'
@@ -4295,11 +4807,15 @@ function initEvents(){
     setFeedFilter(chip.dataset.feedFilter);
   });
   $('#friendFeed').addEventListener('click', function(e){
+    if(handleFeedAction(e)) return;
+    const rp = e.target.closest('[data-report-photo]');
+    if(rp){ reportFeedPhoto(rp.dataset.reportPhoto || ''); return; }
     const card = e.target.closest('.feed-card');
     if(!card) return;
     openFriendModal(Number(card.dataset.fidx));
   });
   $('#friendBody').addEventListener('click', function(e){
+    if(handleFeedAction(e)) return;
     const tb = e.target.closest('[data-friend-test]');
     if(tb){
       const spId = tb.dataset.friendTest === 'dog' ? 'dog' : 'cat';
@@ -4312,15 +4828,7 @@ function initEvents(){
       return;
     }
     const rp = e.target.closest('[data-report-photo]');
-    if(rp){
-      const fn = rp.dataset.reportPhoto || '';
-      if(!PHOTO_NAME_RE.test(fn)) return;
-      trackEvent('photo_report', fn);   // target: <파일명>|v=...|d=...
-      FEED_STATE.reported[fn] = true;
-      renderFeed();
-      renderFriendModal(FEED_STATE.modalIdx);
-      toast('신고가 접수됐어요');
-    }
+    if(rp){ reportFeedPhoto(rp.dataset.reportPhoto || ''); return; }
   });
 
   // 친구들 결과 피드 공개 토글(기본 ON · 끄면 기억)
@@ -4330,6 +4838,27 @@ function initEvents(){
       try{ localStorage.setItem(FEED_OPT_KEY, feedOpt.checked ? '1' : '0'); }catch(e){}
     });
   }
+
+  // 친구들 결과 — 댓글 바텀시트 (입력·신고)
+  const cmForm = $('#cmForm');
+  if(cmForm) cmForm.addEventListener('submit', function(e){ e.preventDefault(); submitFeedComment(); });
+  const cmInput = $('#cmInput');
+  if(cmInput) cmInput.addEventListener('input', function(){
+    const cp = Array.from(String(cmInput.value || ''));
+    if(cp.length > FEED_CM_MAX) cmInput.value = cp.slice(0, FEED_CM_MAX).join('');
+    commentNote('');
+    updateCommentLeft();
+    updateCommentSend();
+  });
+  const cmList = $('#cmList');
+  if(cmList) cmList.addEventListener('click', function(e){
+    const ask = e.target.closest('[data-ask-report]');
+    if(ask){ askReportComment(ask.dataset.askReport); return; }
+    const rep = e.target.closest('[data-report-comment]');
+    if(rep){ reportFeedComment(rep.dataset.reportComment); return; }
+    const can = e.target.closest('[data-cancel-report]');
+    if(can){ cancelReportComment(); return; }
+  });
 
   // 내 아이 사진 넣기(기기 안에서만) · 캐릭터로 되돌리기
   $('#photoPickBtn').addEventListener('click', function(){
@@ -4369,6 +4898,7 @@ function initEvents(){
     if(e.key !== 'Escape') return;
     if(!$('#popModal').hidden) closeModal('pop');
     else if(!$('#storyModal').hidden) closeModal('story');
+    else if(!$('#commentModal').hidden) closeModal('comment');
     else if(!$('#friendModal').hidden) closeModal('friend');
     else if(!$('#feedbackModal').hidden) closeModal('feedback');
     else if(!$('#shareFallbackModal').hidden) closeModal('shareFallback');
@@ -4392,6 +4922,7 @@ function init(){
   $('#brandMark').innerHTML = pawSVG('#4A2A1F');
   // 피드 공개 토글 기본값(기본 ON, 한 번 끄면 그 선택 유지)
   try{ const fo = $('#feedOptIn'); if(fo) fo.checked = localStorage.getItem(FEED_OPT_KEY) !== '0'; }catch(e){}
+  loadMyFeedLikes();
   initEvents();
   renderHome();
   trackEvent('page_view', '/');
