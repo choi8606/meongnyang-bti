@@ -536,9 +536,17 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
 .home-mail a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .foot-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;letter-spacing:-.01em}
 .foot-link:active{transform:scale(.96)}
-#feedbackModal,#shareFallbackModal{align-items:center;padding:18px}
+#feedbackModal,#shareFallbackModal,#photoReportModal{align-items:center;padding:18px}
 .fb-sheet{max-width:400px}
-#feedbackModal.open .fb-sheet,#shareFallbackModal.open .fb-sheet{opacity:1;transform:none}
+#feedbackModal.open .fb-sheet,#shareFallbackModal.open .fb-sheet,#photoReportModal.open .tip-sheet{opacity:1;transform:none}
+.pr-sheet{max-width:340px}
+.pr-body{position:relative;display:grid;gap:10px;padding:26px 20px calc(20px + var(--safe-b))}
+.pr-icon{width:54px;height:54px;margin:0 auto 2px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;background:#FFF0EE;border:1.5px solid #FFD3CC}
+.pr-title{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.3;color:var(--ink);text-align:center;word-break:keep-all}
+.pr-msg{font-size:13.5px;line-height:1.55;color:var(--ink-2);text-align:center;word-break:keep-all}
+.pr-msg b{color:#A83422}
+.pr-actions{margin-top:6px}
+.btn-danger{background:#FFF0EE;border:1.5px solid #FFD3CC;color:#A83422;font-family:var(--font-display);font-size:16.5px}
 .fb-body{position:relative;display:grid;gap:10px;flex:1;min-height:0;padding:24px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
 .fb-sub{font-size:13px;line-height:1.55;color:var(--muted);word-break:keep-all;padding-right:36px}
 .fb-stars{display:flex;justify-content:center;gap:2px}
@@ -586,6 +594,7 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
 .cm-act:active{transform:scale(.9)}
 .cm-confirm{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
 .cm-confirm-tx{font-size:11.5px;font-weight:700;color:#A83422}
+.cm-confirm-tx small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px}
 .cm-confirm-btn{min-height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;background:#FFF0EE;border:1px solid #FFD3CC;color:#A83422}
 .cm-confirm-btn.cancel{background:#fff;border-color:var(--line-2);color:var(--muted)}
 .cm-form{flex:none;display:grid;gap:6px;padding:10px 14px calc(12px + var(--safe-b));border-top:1px solid var(--line);background:#fff}
@@ -974,6 +983,22 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
       </div>
       <p class="cm-note" id="cmNote" role="status" aria-live="polite"></p>
     </form>
+  </div>
+</div>
+
+<!-- ================= PHOTO REPORT CONFIRM MODAL ================= -->
+<div class="modal" id="photoReportModal" hidden role="dialog" aria-modal="true" aria-labelledby="photoReportTitle">
+  <div class="modal-backdrop" data-close="photoReport"></div>
+  <div class="sheet tip-sheet pr-sheet">
+    <div class="pr-body">
+      <span class="pr-icon" aria-hidden="true">🚨</span>
+      <h2 class="pr-title" id="photoReportTitle">이 사진을 신고할까요?</h2>
+      <p class="pr-msg">신고 <b>5건 이상</b>이면 모두에게 가려져요.<br>부적절한 사진일 때만 신고해 주세요.</p>
+      <div class="row2 pr-actions">
+        <button class="btn btn-ghost btn-lg" type="button" data-close="photoReport" id="photoReportCancel">취소</button>
+        <button class="btn btn-danger btn-lg" type="button" id="photoReportConfirm">신고</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2466,10 +2491,11 @@ function feedRelativeTime(iso){
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
   }catch(e){ return ''; }
 }
-const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all', photoMap: {}, reported: {}, failedPhotos: {}, modalIdx: -1, likeMap: {}, myLikes: {}, likeBusy: {}, comments: {}, hiddenComments: {}, commentFid: null, confirmReportCid: '', cmSending: false };
+const FEED_STATE = { loading: false, loaded: false, error: false, items: [], seq: 0, filter: 'all', photoMap: {}, reported: {}, photoReporters: {}, failedPhotos: {}, modalIdx: -1, likeMap: {}, myLikes: {}, likeBusy: {}, comments: {}, hiddenComments: {}, commentReporters: {}, commentFid: null, confirmReportCid: '', cmSending: false, confirmPhoto: '' };
 const FEED_SB_PATH = '?select=id,created_at,target&event_type=eq.test_complete&order=id.desc&limit=30';
 const FEED_SHARE_SB_PATH = '?select=id,target&event_type=eq.photo_share&order=id.desc&limit=200';
 const FEED_REPORT_SB_PATH = '?select=id,target&event_type=eq.photo_report&order=id.desc&limit=300';
+const FEED_REPORT_THRESHOLD = 5;   // 사진·댓글 모두 서로 다른 방문자 5명 이상 신고 시 전체 가림
 const FEED_EMPTY_TEXT = '아직 올라온 친구가 없어요. 첫 번째 주인공이 되어 보세요! 🐾';
 const HOME_TAB = { current: 'home' };
 const SB_PHOTO_PUBLIC = SB_URL + '/storage/v1/object/public/meongnyang-photos/';
@@ -2492,10 +2518,28 @@ function parsePhotoShareRow(row){
   if(!v || !fn) return null;
   return { head: head, visitor: v, photo: fn };
 }
+function feedReportKey(visitor, rowId){
+  const v = String(visitor || '').trim();
+  if(v) return 'v:' + v;
+  const rid = String(rowId == null ? '' : rowId).trim();
+  return rid ? 'id:' + rid : '';
+}
+function feedReporterAdd(map, target, key){
+  if(!map || !target || !key) return 0;
+  const set = map[target] || (map[target] = {});
+  set[key] = true;
+  return Object.keys(set).length;
+}
 function parsePhotoReportRow(row){
   if(!row) return null;
-  const fn = String(row.target || '').split('|')[0];
-  return PHOTO_NAME_RE.test(fn) ? fn : null;
+  const parts = String(row.target || '').split('|');
+  const fn = parts[0];
+  if(!PHOTO_NAME_RE.test(fn)) return null;
+  let v = '';
+  for(let i = 1; i < parts.length; i++){
+    if(parts[i].slice(0, 2) === 'v='){ v = parts[i].slice(2); break; }
+  }
+  return { photo: fn, key: feedReportKey(v, row.id) };
 }
 function feedArtHTML(f){
   const sp = SPECIES[f.species], t = sp.types[f.code], b = getBreed(f.species, f.breed);
@@ -2639,19 +2683,28 @@ function loadFeed(force){
             const k = s.visitor + '|' + s.head;
             if(!photoMap[k]) photoMap[k] = s.photo;   // 최신 id 우선 (id desc)
           });
-          const reported = {};
+          const photoReporters = {};
           reports.forEach(function(row){
-            const fn = parsePhotoReportRow(row);
-            if(fn) reported[fn] = true;
+            const rp = parsePhotoReportRow(row);
+            if(rp) feedReporterAdd(photoReporters, rp.photo, rp.key);
           });
-          // 같은 화면에서 방금 신고한 사진도 계속 가림
-          Object.keys(FEED_STATE.reported).forEach(function(k){ reported[k] = true; });
+          // 같은 화면에서 방금 신고한 사진도 합산 — 서로 다른 방문자 5명 이상일 때만 모두에게 가림
+          Object.keys(FEED_STATE.photoReporters).forEach(function(fn){
+            const set = FEED_STATE.photoReporters[fn] || {};
+            Object.keys(set).forEach(function(k){ feedReporterAdd(photoReporters, fn, k); });
+          });
+          const reported = {};
+          Object.keys(photoReporters).forEach(function(fn){
+            if(Object.keys(photoReporters[fn]).length >= FEED_REPORT_THRESHOLD) reported[fn] = true;
+          });
           FEED_STATE.photoMap = photoMap;
+          FEED_STATE.photoReporters = photoReporters;
           FEED_STATE.reported = reported;
-          const inter = buildFeedInteractions(Array.isArray(res[2]) ? res[2] : [], FEED_STATE.hiddenComments);
+          const inter = buildFeedInteractions(Array.isArray(res[2]) ? res[2] : [], FEED_STATE.hiddenComments, FEED_STATE.commentReporters);
           FEED_STATE.likeMap = inter.likeMap;
           FEED_STATE.comments = inter.comments;
           FEED_STATE.hiddenComments = inter.hidden;
+          FEED_STATE.commentReporters = inter.reporters;
           const list = [];
           (Array.isArray(rows) ? rows : []).forEach(function(row){
             const f = parseFeedRow(row);
@@ -2697,7 +2750,7 @@ function loadFeed(force){
        feed_share               target: <결과id>|v=..|d=..|m=<sys|copy|fallback>
    · 좋아요 토글은 localStorage(중복 방지) + 서버 최신 상태(v 별 마지막 like/unlike)로 계산
    · 댓글은 최대 80자 · 닉네임 선택(기본 '익명 집사') · 기존 금칙어/광고/연락처 필터 재사용
-   · 모든 렌더링은 esc() 로만 (XSS 0), 댓글 신고 1건이면 모두에게 즉시 가림
+   · 모든 렌더링은 esc() 로만 (XSS 0), 사진·댓글 신고는 서로 다른 방문자 5명 이상이면 모두에게 가림
    ============================================================================ */
 const FEED_LIKE_LS_KEY = 'nyangbti_feed_likes';
 const FEED_CM_NICK_KEY = 'nyangbti_cm_nick';
@@ -2780,9 +2833,15 @@ function parseFeedInteractRow(row){
   }
   return { id: row.id, type: type, fid: fid, v: kv.v || '', cid: kv.c || '', nick: kv.n || '', text: kv.t || '', createdAt: row.created_at || '' };
 }
-function buildFeedInteractions(rows, localHidden){
-  const likeMap = {}, comments = {}, hidden = {};
+function buildFeedInteractions(rows, localHidden, localReporters){
+  const likeMap = {}, comments = {}, hidden = {}, reporters = {};
   if(localHidden){ Object.keys(localHidden).forEach(function(cid){ hidden[cid] = true; }); }
+  if(localReporters){
+    Object.keys(localReporters).forEach(function(cid){
+      const set = localReporters[cid] || {};
+      Object.keys(set).forEach(function(k){ feedReporterAdd(reporters, cid, k); });
+    });
+  }
   const list = Array.isArray(rows) ? rows.slice().reverse() : [];   // id desc 로 받아 시간순(오래된 → 최신)으로 처리
   list.forEach(function(row){
     const it = parseFeedInteractRow(row);
@@ -2801,14 +2860,18 @@ function buildFeedInteractions(rows, localHidden){
       if(arr.some(function(c){ return c.cid === it.cid; })) return;
       arr.push({ cid: it.cid, fid: it.fid, nick: nick, text: text, createdAt: it.createdAt, visitor: it.v, pending: false });
     } else if(it.type === 'feed_comment_report'){
-      if(FEED_CM_ID_RE.test(it.cid)) hidden[it.cid] = true;
+      if(FEED_CM_ID_RE.test(it.cid)) feedReporterAdd(reporters, it.cid, feedReportKey(it.v, it.id));
     }
+  });
+  // 댓글도 서로 다른 방문자 5명 이상이 신고해야 모두에게 가린다
+  Object.keys(reporters).forEach(function(cid){
+    if(Object.keys(reporters[cid]).length >= FEED_REPORT_THRESHOLD) hidden[cid] = true;
   });
   Object.keys(comments).forEach(function(fid){
     comments[fid] = comments[fid].filter(function(c){ return !hidden[c.cid]; });
     comments[fid].sort(function(a, b){ return (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0); });
   });
-  return { likeMap: likeMap, comments: comments, hidden: hidden };
+  return { likeMap: likeMap, comments: comments, hidden: hidden, reporters: reporters };
 }
 function feedItemByFid(fid){
   const key = String(fid);
@@ -2933,13 +2996,30 @@ function shareFeedItem(fid){
   }
   copy();
 }
+function askReportPhoto(fn){
+  if(!PHOTO_NAME_RE.test(String(fn || ''))) return;
+  FEED_STATE.confirmPhoto = String(fn);
+  openModal('photoReport');
+}
+function cancelReportPhoto(){
+  FEED_STATE.confirmPhoto = '';
+  if(!$('#photoReportModal').hidden) closeModal('photoReport');
+}
 function reportFeedPhoto(fn){
-  if(!PHOTO_NAME_RE.test(fn)) return;
-  trackEvent('photo_report', fn);   // target: <파일명>|v=...|d=...
-  FEED_STATE.reported[fn] = true;
-  renderFeed();
-  if(!$('#friendModal').hidden && FEED_STATE.modalIdx >= 0) renderFriendModal(FEED_STATE.modalIdx);
-  toast('신고가 접수됐어요');
+  const target = String(fn || FEED_STATE.confirmPhoto || '');
+  FEED_STATE.confirmPhoto = '';
+  if(!$('#photoReportModal').hidden) closeModal('photoReport');
+  if(!PHOTO_NAME_RE.test(target)) return;
+  trackEvent('photo_report', target);   // target: <파일명>|v=...|d=...
+  const count = feedReporterAdd(FEED_STATE.photoReporters, target, feedReportKey(visitorId(), null));
+  if(count >= FEED_REPORT_THRESHOLD){
+    FEED_STATE.reported[target] = true;
+    renderFeed();
+    if(!$('#friendModal').hidden && FEED_STATE.modalIdx >= 0) renderFriendModal(FEED_STATE.modalIdx);
+    toast('신고가 접수돼 모두에게 가려졌어요');
+  } else {
+    toast('신고가 접수됐어요 · 5건 이상 모이면 모두에게 가려져요');
+  }
 }
 
 /* ---------- 댓글 바텀시트 ---------- */
@@ -2989,7 +3069,7 @@ function renderCommentSheet(){
         + '<div class="cm-meta"><b class="cm-nick">' + esc(c.nick) + '</b><span class="cm-time">' + esc(c.pending ? '올리는 중…' : feedRelativeTime(c.createdAt)) + '</span></div>'
         + '<p class="cm-text">' + esc(c.text) + '</p>'
         + (FEED_STATE.confirmReportCid === c.cid
-          ? '<div class="cm-confirm"><span class="cm-confirm-tx">이 댓글을 신고할까요?</span><button class="cm-confirm-btn" type="button" data-report-comment="' + escAttr(c.cid) + '">신고</button><button class="cm-confirm-btn cancel" type="button" data-cancel-report="' + escAttr(c.cid) + '">취소</button></div>'
+          ? '<div class="cm-confirm"><span class="cm-confirm-tx">이 댓글을 신고할까요?<small>신고 5건 이상이면 모두에게 가려져요</small></span><button class="cm-confirm-btn" type="button" data-report-comment="' + escAttr(c.cid) + '">신고</button><button class="cm-confirm-btn cancel" type="button" data-cancel-report="' + escAttr(c.cid) + '">취소</button></div>'
           : '')
       + '</div>'
       + (c.pending ? '' : '<button class="cm-act" type="button" data-ask-report="' + escAttr(c.cid) + '" aria-label="댓글 신고"><span aria-hidden="true">🚨</span></button>')
@@ -3080,15 +3160,13 @@ function cancelReportComment(){
 function reportFeedComment(cid){
   const key = FEED_STATE.commentFid;
   if(!key || !FEED_CM_ID_RE.test(String(cid || ''))) return;
-  FEED_STATE.hiddenComments[cid] = true;
   FEED_STATE.confirmReportCid = '';
-  const arr = FEED_STATE.comments[key] || [];
-  const i = arr.findIndex(function(c){ return c.cid === cid; });
-  if(i >= 0) arr.splice(i, 1);
   trackEvent('feed_comment_report', key, '|c=' + cid);
+  const count = feedReporterAdd(FEED_STATE.commentReporters, cid, feedReportKey(visitorId(), null));
+  if(count >= FEED_REPORT_THRESHOLD) FEED_STATE.hiddenComments[cid] = true;
   renderCommentSheet();
   syncFeedActions(key);
-  toast('신고가 접수됐어요');
+  toast(count >= FEED_REPORT_THRESHOLD ? '신고가 접수돼 모두에게 가려졌어요' : '신고가 접수됐어요 · 5건 이상 모이면 모두에게 가려져요');
 }
 function handleFeedAction(e){
   const like = e.target.closest('[data-like-fid]');
@@ -3287,7 +3365,7 @@ function handlePhotoFile(file){
    친구들 결과 피드에 사진 공개 (선택 동의 · 기본 OFF)
    · 체크 + [피드에 사진 올리기] 를 눌렀을 때만 240×240 JPEG 로 압축해
      공개 버킷 meongnyang-photos 에 올리고 photo_share 이벤트(|p=<파일명>)를 남긴다
-   · 신고(photo_report)된 사진은 피드에서 캐릭터로 가리고, 로드 실패도 자동 폴백
+   · 서로 다른 방문자 5명 이상이 신고(photo_report)한 사진은 피드에서 캐릭터로 가리고, 로드 실패도 자동 폴백
    ============================================================================ */
 const PHOTO_SHARE_SIZE = 240;
 let photoShareBusy = false;
@@ -4731,6 +4809,8 @@ function initEvents(){
     openModal('tip');
   });
   $('#tipModalCopyBtn').addEventListener('click', function(){ copyTipAccount('tipModalAccountNumber', 'tipModalCopyBtn', 'modal'); });
+  const photoReportConfirm = $('#photoReportConfirm');
+  if(photoReportConfirm) photoReportConfirm.addEventListener('click', function(){ reportFeedPhoto(FEED_STATE.confirmPhoto); });
   // 문의 메일 클릭
   document.addEventListener('click', function(e){
     const a = (e.target && e.target.closest) ? e.target.closest('a[href^="mailto:"]') : null;
@@ -4809,7 +4889,7 @@ function initEvents(){
   $('#friendFeed').addEventListener('click', function(e){
     if(handleFeedAction(e)) return;
     const rp = e.target.closest('[data-report-photo]');
-    if(rp){ reportFeedPhoto(rp.dataset.reportPhoto || ''); return; }
+    if(rp){ askReportPhoto(rp.dataset.reportPhoto || ''); return; }
     const card = e.target.closest('.feed-card');
     if(!card) return;
     openFriendModal(Number(card.dataset.fidx));
@@ -4828,7 +4908,7 @@ function initEvents(){
       return;
     }
     const rp = e.target.closest('[data-report-photo]');
-    if(rp){ reportFeedPhoto(rp.dataset.reportPhoto || ''); return; }
+    if(rp){ askReportPhoto(rp.dataset.reportPhoto || ''); return; }
   });
 
   // 친구들 결과 피드 공개 토글(기본 ON · 끄면 기억)
@@ -4892,12 +4972,14 @@ function initEvents(){
     if(!closer) return;
     const id = closer.dataset.close;
     if(id === 'gallery') closeGallery();
+    else if(id === 'photoReport') cancelReportPhoto();
     else closeModal(id);
   });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(!$('#popModal').hidden) closeModal('pop');
     else if(!$('#storyModal').hidden) closeModal('story');
+    else if(!$('#photoReportModal').hidden) cancelReportPhoto();
     else if(!$('#commentModal').hidden) closeModal('comment');
     else if(!$('#friendModal').hidden) closeModal('friend');
     else if(!$('#feedbackModal').hidden) closeModal('feedback');
