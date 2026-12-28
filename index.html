@@ -866,7 +866,7 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
           <div id="axisBars"></div>
         </div>
         <div class="card res-card">
-          <h3>이런 성격이에요</h3>
+          <h3 id="personaTitle">이런 성격이에요</h3>
           <div class="persona-body" id="personaBody"></div>
         </div>
         <div class="card res-card">
@@ -3699,11 +3699,11 @@ function renderFriendModal(idx){
     + '</div>'
     + feedBarHTML(f, 'fd-bar')
     + (showPhoto ? '<button class="fd-report" type="button" data-report-photo="' + escAttr(f.photo) + '">🚨 사진 신고</button>' : '')
-    + '<div class="fd-card"><h3>이런 성격이에요</h3><div class="persona-body">' + personaHTML(f.species, f.code) + '</div></div>'
+    + '<div class="fd-card"><h3>' + esc(String(f.code).toUpperCase()) + ' 이런 성격이에요</h3><div class="persona-body">' + personaHTML(f.species, f.code) + '</div></div>'
     + '<div class="fd-card"><h3>자주 하는 행동</h3><ol class="trait-list rich">' + traitLinesHTML(pickTraitItems(t.traits, friendTraitSeed(f), 3)) + '</ol></div>'
     + '<div class="fd-card"><h3>궁합 ' + esc(sp.child) + '</h3><div class="fd-match">'
-    + '<div class="fd-match-item"><span class="fd-match-badge">찰떡 궁합</span><span class="fd-match-code">' + esc(t.best) + '</span><span class="fd-match-nick">' + esc(best.nick) + '</span><span class="fd-match-why">' + esc(t.compat.best) + '</span></div>'
-    + '<div class="fd-match-item worst"><span class="fd-match-badge">상극 궁합</span><span class="fd-match-code">' + esc(t.worst) + '</span><span class="fd-match-nick">' + esc(worst.nick) + '</span><span class="fd-match-why">' + esc(t.compat.worst) + '</span></div>'
+    + '<div class="fd-match-item"><span class="fd-match-badge">찰떡 궁합</span><span class="fd-match-code">' + esc(t.best) + '</span><span class="fd-match-nick">' + esc(best.nick) + '</span><span class="fd-match-why">' + esc(typeShortDesc(f.species, t.best)) + '</span></div>'
+    + '<div class="fd-match-item worst"><span class="fd-match-badge">상극 궁합</span><span class="fd-match-code">' + esc(t.worst) + '</span><span class="fd-match-nick">' + esc(worst.nick) + '</span><span class="fd-match-why">' + esc(typeShortDesc(f.species, t.worst)) + '</span></div>'
     + '</div></div>'
     + '<div class="fd-card"><h3>찰떡 ' + esc(sp.kinds.join('·')) + ' TOP 3</h3><ul class="fd-list">' + t.top.map(function(it){ return '<li>' + esc(it.kind + ' · ' + it.name) + '</li>'; }).join('') + '</ul></div>'
     + '<button class="btn btn-primary btn-lg" type="button" data-friend-test="' + sp.id + '">나도 해보기 🐾</button>';
@@ -4501,6 +4501,50 @@ function animateAxes(root){
   });
 }
 
+/* 유형별 한 줄 소개 — 궁합 박스에서 그 유형 하나만 설명 (내 결과·도감 상세·친구 모달 공용) */
+const SHORT_DESC = {
+  cat: {
+    'EWHB': '손님만 오면 신나서 거실을 달리는 파티왕 냥이예요',
+    'EWHR': '달려와 수다 떨고 안아 주면 그르릉거리는 냥이예요',
+    'EWSB': '새 냄새와 새 상자를 파헤치는 탐험가 냥이예요',
+    'EWSR': '매일 같은 시간 같은 길을 달리며 순찰하는 냥이예요',
+    'ECHB': '늘 집사 옆에 붙어 애교 부리는 다정한 냥이예요',
+    'ECHR': '문 소리만 나면 달려와 인사하는 다정한 냥이예요',
+    'ECSB': '손님에게도 애교 부리고 새것도 좋아하는 사교냥이에요',
+    'ECSR': '단골 손님을 다 알아보는 햇살 좋아하는 냥이예요',
+    'IWHB': '낮엔 조용하다 밤이 되면 집 안을 탐험하는 냥이예요',
+    'IWHR': '깃털 장난감만 보면 눈빛이 달라지는 사냥꾼 냥이예요',
+    'IWSB': '남들 잘 때 혼자 새 냄새 맡는 탐정 냥이예요',
+    'IWSR': '한밤이 되면 조용히 우다다 달리고 싶어지는 냥이예요',
+    'ICHB': '먼저 다가가진 않아도 곁에 와서 꾹꾹이하는 냥이예요',
+    'ICHR': '내 이불과 밥그릇 자리가 바뀌면 싫어하는 냥이예요',
+    'ICSB': '손님이 오면 숨지만 새 상자엔 먼저 가는 냥이예요',
+    'ICSR': '조용히 박스 속에 콕 박혀 혼자 쉬는 걸 좋아해요',
+  },
+  dog: {
+    'EWHB': '공만 보면 무한체력으로 달려가는 인싸 강아지예요',
+    'EWHR': '먼저 달려가 놀고 보호자 품에 안기는 강아지예요',
+    'EWSB': '새 산책길을 코로 냄새 맡으며 탐험하는 강아지예요',
+    'EWSR': '매일 아침 같은 시간 같은 길을 산책하는 강아지예요',
+    'ECHB': '보호자만 보면 꼬리를 세차게 흔드는 바보 강아지예요',
+    'ECHR': '문 열리는 소리에 먼저 달려와 반기는 강아지예요',
+    'ECSB': '어디서든 먼저 인사하고 구경 다니는 사교 강아지예요',
+    'ECSR': '단골을 다 알아보는 햇살 좋아하는 강아지예요',
+    'IWHB': '밖에선 조용해도 집에서 장난감 훈련에 진심이에요',
+    'IWHR': '간식 냄새 맡으면 세상에서 제일 집중하는 강아지예요',
+    'IWSB': '낯선 길에서도 코로 냄새 맡는 탐정 강아지예요',
+    'IWSR': '매일 같은 시간 현관에서 기다리는 충직한 강아지예요',
+    'ICHB': '먼저 다가가진 않아도 옆에 딱 붙어 꼬리를 흔들어요',
+    'ICHR': '내 방석과 산책길이 바뀌면 삐치는 강아지예요',
+    'ICSB': '새 친구는 쑥스럽지만 새 장난감은 먼저 물어요',
+    'ICSR': '조용히 방석에 앉아 정해진 루틴을 사랑해요',
+  },
+};
+function typeShortDesc(species, code){
+  const m = SHORT_DESC[species];
+  const c = String(code || '').toUpperCase();
+  return (m && m[c]) || '';
+}
 function matchHTML(sp, t, breed, kind){
   const code = kind === 'best' ? t.best : t.worst;
   const o = sp.types[code];
@@ -4509,7 +4553,7 @@ function matchHTML(sp, t, breed, kind){
     + animalSVG(sp.id, o, breed, 'match-art', true)
     + '<span class="match-code">' + esc(code) + '</span>'
     + '<span class="match-nick">' + esc(o.nick) + '</span>'
-    + '<span class="match-why">' + esc((t.compat && t.compat[kind]) || '') + '</span>'
+    + '<span class="match-why">' + esc(typeShortDesc(sp.id, code)) + '</span>'
     + '</button>';
 }
 
@@ -4623,6 +4667,7 @@ function showResultEntry(entry){
   renderAxes($('#axisBars'), sp, scores, t);
   animateAxes($('#axisBars'));
 
+  $('#personaTitle').textContent = String(t.code || e.code).toUpperCase() + ' 이런 성격이에요';
   $('#personaBody').innerHTML = personaHTML(e.species, e.code);
   $('#traitsList').innerHTML = traitLinesHTML(pickTraitItems(t.traits, resultTraitSeed(e.species, e.code, e.name, breed.id), 3));
   $('#cautionList').innerHTML = t.caution.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
@@ -4714,7 +4759,7 @@ function renderGalleryDetail(sp, code, breed){
     + '</div></div>'
     + '<div class="gdetail-info">'
     + '<div class="card res-card"><h3>4축 성향</h3><div data-axes></div></div>'
-    + '<div class="card res-card"><h3>이런 성격이에요</h3><div class="persona-body">' + personaHTML(sp.id, code) + '</div></div>'
+    + '<div class="card res-card"><h3>' + esc(String(code).toUpperCase()) + ' 이런 성격이에요</h3><div class="persona-body">' + personaHTML(sp.id, code) + '</div></div>'
     + '<div class="card res-card"><h3>자주 하는 행동</h3>'
     + galleryTraitsHTML(sp, code, t)
     + '</div>'
