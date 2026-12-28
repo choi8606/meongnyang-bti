@@ -282,7 +282,7 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 .feed-card::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.32);top:-44px;right:-36px;pointer-events:none}
 .feed-art{position:relative;width:min(100%,92px);display:block;pointer-events:none}
 .feed-art svg{width:100%;height:auto;display:block}
-.feed-photo{aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:2.5px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(120,80,60,.16);background:#fff}
+.feed-photo{aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(120,80,60,.16);background:#fff}
 .feed-photo-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
 .feed-name{position:relative;font-family:var(--font-display);font-size:15px;line-height:1.25;color:var(--ink);margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feed-meta{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%;margin-top:2px}
@@ -314,12 +314,12 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 #friendModal{align-items:center;padding:18px}
 .friend-sheet{max-width:400px;border-radius:28px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 22px 54px rgba(74,57,51,.26);opacity:0;transform:translateY(16px) scale(.97);transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s}
 #friendModal.open .friend-sheet{opacity:1;transform:none}
-.friend-body{position:relative;display:grid;gap:12px;flex:1;min-height:0;padding:24px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
-.fd-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 0 0}
-.fd-art{width:160px;max-width:100%}
+.friend-body{position:relative;display:grid;gap:12px;flex:1;min-height:0;padding:16px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
+.fd-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0}
+.fd-art{width:100%;max-width:240px}
 .fd-art svg{width:100%;height:auto;display:block}
-.fd-art-photo{width:160px;max-width:100%}
-.fd-photo-img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:5px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(120,80,60,.2);display:block;background:#fff;pointer-events:none}
+.fd-art-photo{width:100%;max-width:318px;aspect-ratio:1/1;border-radius:28px}
+.fd-photo-img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:28px;border:5px solid rgba(255,255,255,.92);box-shadow:0 12px 28px rgba(120,80,60,.22);display:block;background:#fff;pointer-events:none}
 .fd-report{justify-self:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}
 .fd-report:active{transform:scale(.96)}
 .fd-name{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.25;color:var(--ink);margin-top:6px;word-break:keep-all;padding:0 36px}
@@ -683,8 +683,9 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
 @media (min-width:768px){
   #friendModal{align-items:center;justify-content:center;padding:32px 28px}
   #friendModal .friend-sheet{max-width:680px;border-radius:36px}
-  #friendModal .friend-body{padding:34px 34px calc(30px + var(--safe-b));gap:14px}
-  #friendModal .fd-art,#friendModal .fd-art-photo{width:200px;max-width:100%}
+  #friendModal .friend-body{padding:24px 34px calc(30px + var(--safe-b));gap:14px}
+  #friendModal .fd-art{width:260px;max-width:100%}
+  #friendModal .fd-art-photo{width:320px;height:320px;max-width:320px}
   #friendModal .fd-name{font-size:26px;margin-top:10px}
   #friendModal .fd-code{margin-top:9px}
   #friendModal .fd-code .fd-tile{width:34px;height:34px;border-radius:11px;font-size:21px}
@@ -3849,11 +3850,13 @@ function handlePhotoFile(file){
 
 /* ============================================================================
    친구들 결과 피드에 사진 공개 (선택 동의 · 기본 OFF)
-   · 체크 + [피드에 사진 올리기] 를 눌렀을 때만 240×240 JPEG 로 압축해
+   · 체크 + [피드에 사진 올리기] 를 눌렀을 때만 600×600 JPEG(q0.82, 100KB 넘으면 품질 자동 하향) 로 압축해
      공개 버킷 meongnyang-photos 에 올리고 photo_share 이벤트(|p=<파일명>)를 남긴다
    · 서로 다른 방문자 5명 이상이 신고(photo_report)한 사진은 피드에서 캐릭터로 가리고, 로드 실패도 자동 폴백
    ============================================================================ */
-const PHOTO_SHARE_SIZE = 240;
+const PHOTO_SHARE_SIZE = 600;
+const PHOTO_SHARE_QUALITY = 0.82;
+const PHOTO_SHARE_MAX_BYTES = 102400;
 let photoShareBusy = false;
 function randomPhotoName(){
   let out = '';
@@ -3881,8 +3884,16 @@ function makeSharePhotoBlob(src){
       g.fillRect(0, 0, PHOTO_SHARE_SIZE, PHOTO_SHARE_SIZE);
       g.drawImage(img, (nw - side) / 2, (nh - side) / 2, side, side, 0, 0, PHOTO_SHARE_SIZE, PHOTO_SHARE_SIZE);
       return new Promise(function(resolve){
-        try{ cv.toBlob(function(blob){ resolve(blob || null); }, 'image/jpeg', 0.85); }
-        catch(e){ resolve(null); }
+        function encode(q){
+          try{
+            cv.toBlob(function(blob){
+              if(!blob){ resolve(null); return; }
+              if(blob.size <= PHOTO_SHARE_MAX_BYTES || q <= 0.42){ resolve(blob); return; }
+              encode(Math.round((q - 0.08) * 100) / 100);
+            }, 'image/jpeg', q);
+          }catch(e){ resolve(null); }
+        }
+        encode(PHOTO_SHARE_QUALITY);
       });
     }catch(e){ return null; }
   });
@@ -3898,7 +3909,7 @@ function sharePhotoToFeed(){
   if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
   makeSharePhotoBlob(S.photo).then(function(blob){
     if(!blob) throw new Error('blob');
-    if(blob.size > 102400) throw new Error('too big');
+    if(blob.size > PHOTO_SHARE_MAX_BYTES) throw new Error('too big');
     const fn = randomPhotoName();
     return fetch(SB_PHOTO_UPLOAD + fn, {
       method: 'POST',
