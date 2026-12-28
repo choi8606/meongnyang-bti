@@ -5597,8 +5597,7 @@ function init(){
   const last = readJSON(LS_LAST, null);
   if(isValidEntry(last)){
     S.last = normalizeEntry(last);
-    // 새로고침·최초 진입 시에는 항상 기본값 냥BTI(cat)로 시작한다 (저장된 마지막 기록은 '우리 집 기록' 칩으로 남는다)
-    if(S.last.breed) S.breed[S.last.species] = S.last.breed;
+    // 새로고침·최초 진입 시에는 항상 기본값 냥BTI(cat)·기본 품종(코숏 치즈/말티즈)으로 시작한다 (저장된 마지막 기록은 '우리 집 기록' 칩으로 남는다)
   }
   // 브랜드 발바닥 아이콘
   $('#brandMark').innerHTML = pawSVG('#4A2A1F');
