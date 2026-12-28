@@ -316,9 +316,9 @@ html[data-species="dog"] .btn-share{box-shadow:0 8px 20px rgba(140,170,120,.16),
 #friendModal.open .friend-sheet{opacity:1;transform:none}
 .friend-body{position:relative;display:grid;gap:12px;flex:1;min-height:0;padding:24px 20px calc(20px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
 .fd-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 0 0}
-.fd-art{width:130px;max-width:46%}
+.fd-art{width:160px;max-width:100%}
 .fd-art svg{width:100%;height:auto;display:block}
-.fd-art-photo{width:150px;max-width:52%}
+.fd-art-photo{width:160px;max-width:100%}
 .fd-photo-img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:5px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(120,80,60,.2);display:block;background:#fff;pointer-events:none}
 .fd-report{justify-self:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}
 .fd-report:active{transform:scale(.96)}
@@ -678,6 +678,28 @@ a[x-apple-data-detectors]{pointer-events:none;font-family:inherit !important;fon
   .sheet-head{padding-top:16px}
   .q-text{font-size:29px}
   .g-card svg{width:min(100%,150px)}
+}
+/* ---------- 친구들 결과 상세 모달 — 태블릿·PC 전용 (768px 이상 · 모바일 레이아웃은 그대로) ---------- */
+@media (min-width:768px){
+  #friendModal{align-items:center;justify-content:center;padding:32px 28px}
+  #friendModal .friend-sheet{max-width:680px;border-radius:36px}
+  #friendModal .friend-body{padding:34px 34px calc(30px + var(--safe-b));gap:14px}
+  #friendModal .fd-art,#friendModal .fd-art-photo{width:200px;max-width:100%}
+  #friendModal .fd-name{font-size:26px;margin-top:10px}
+  #friendModal .fd-code{margin-top:9px}
+  #friendModal .fd-code .fd-tile{width:34px;height:34px;border-radius:11px;font-size:21px}
+  #friendModal .fd-nick{font-size:19px}
+  #friendModal .fd-tag{font-size:14px}
+  #friendModal .fd-bar{max-width:320px}
+  #friendModal .fd-card{padding:16px 18px;border-radius:22px}
+  #friendModal .fd-card h3{font-size:17px;margin-bottom:10px}
+  #friendModal .fd-card .persona-p{font-size:14.5px;line-height:1.66}
+  #friendModal .fd-card .trait-title{font-size:14.5px;line-height:1.45}
+  #friendModal .fd-card .trait-desc{margin:4px 0 0 28px;font-size:13.5px}
+  #friendModal .fd-list li{font-size:14.5px}
+  #friendModal .fd-match-why{font-size:12.5px}
+  #friendModal .fd-match-nick{font-size:12.5px}
+  #friendModal .fd-report{font-size:13px}
 }
 @media (max-width:379px){
   .top-actions .tip-btn{width:44px;padding:0;gap:0;justify-content:center}
